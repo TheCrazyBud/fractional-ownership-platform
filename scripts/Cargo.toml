@@ -1,0 +1,17 @@
+[package]
+name = "demo-seeder"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "seed_demo_data"
+path = "seed_demo_data.rs"
+
+[dependencies]
+tokio = { version = "1.35", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"

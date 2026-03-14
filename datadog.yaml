@@ -1,0 +1,176 @@
+# Datadog Agent Configuration for Co-Ownership Marketplace
+
+# API Key (set via environment variable DATADOG_API_KEY)
+# api_key: YOUR_API_KEY_HERE
+
+# Site (US: datadoghq.com, EU: datadoghq.eu)
+site: datadoghq.com
+
+# Hostname (optional, auto-detected if not set)
+# hostname: co-ownership-backend-1
+
+# Logs
+logs_enabled: true
+logs_config:
+  container_collect_all: true
+  processing_rules:
+    - type: exclude_at_match
+      name: exclude_healthcheck
+      pattern: /health
+    - type: exclude_at_match
+      name: exclude_metrics_endpoint
+      pattern: /metrics
+    - type: mask_sequences
+      name: mask_api_keys
+      pattern: "api_key=[^&\\s]+"
+      replace_placeholder: "api_key=***"
+    - type: mask_sequences
+      name: mask_tokens
+      pattern: "token=[^&\\s]+"
+      replace_placeholder: "token=***"
+
+# APM (Application Performance Monitoring)
+apm_config:
+  enabled: true
+  env: ${DD_ENV:-production}
+  # Receiver configuration
+  receiver_port: 8126
+  # Resource filtering
+  filter_tags:
+    require: ["service:co-ownership-backend"]
+  # Analyzed spans
+  analyzed_spans:
+    co-ownership-backend|http.request: 1.0
+    co-ownership-backend|payment.process: 1.0
+    co-ownership-backend|token.transfer: 1.0
+
+# Process monitoring
+process_config:
+  enabled: true
+  # Process discovery
+  intervals:
+    container: 10
+    process: 20
+
+# Network monitoring
+network_config:
+  enabled: true
+
+# Live processes
+process_config:
+  enabled: true
+
+# Tags (applied to all metrics, logs, and traces)
+tags:
+  - env:${DD_ENV:-production}
+  - service:co-ownership-marketplace
+  - version:${DD_VERSION:-0.1.0}
+  - team:backend
+  - platform:rust
+
+# Integrations
+integrations:
+  # PostgreSQL monitoring
+  postgres:
+    host: ${DATABASE_HOST:-localhost}
+    port: ${DATABASE_PORT:-5432}
+    username: ${DATABASE_USER:-postgres}
+    password: ${DATABASE_PASSWORD:-postgres}
+    dbname: ${DATABASE_NAME:-co_ownership_marketplace}
+    tags:
+      - db:postgres
+      - db_role:primary
+    # Custom queries
+    custom_queries:
+      - metric_prefix: postgresql.custom
+        query: SELECT COUNT(*) as active_connections FROM pg_stat_activity WHERE state = 'active';
+        columns:
+          - name: active_connections
+            type: gauge
+        tags:
+          - query:active_connections
+  
+  # Redis monitoring
+  redis:
+    host: ${REDIS_HOST:-localhost}
+    port: ${REDIS_PORT:-6379}
+    password: ${REDIS_PASSWORD}
+    tags:
+      - cache:redis
+    # Command stats
+    command_stats: true
+  
+  # RabbitMQ monitoring
+  rabbitmq:
+    host: ${RABBITMQ_HOST:-localhost}
+    port: ${RABBITMQ_PORT:-15672}
+    username: ${RABBITMQ_USER:-rabbitmq}
+    password: ${RABBITMQ_PASSWORD:-rabbitmq}
+    tags:
+      - queue:rabbitmq
+    # Queue monitoring
+    queues:
+      - payment_processing
+      - notification_delivery
+      - blockchain_events
+
+# Service checks
+service_checks:
+  # HTTP health check
+  - name: http_check
+    url: http://localhost:8080/health
+    timeout: 5
+    interval: 60
+    tags:
+      - service:backend
+      - check:health
+
+# Custom metrics
+dogstatsd_config:
+  enabled: true
+  port: 8125
+  non_local_traffic: true
+  # Metric namespacing
+  namespace: co_ownership
+  # Tag cardinality
+  tag_cardinality: orchestrator
+
+# Performance tuning
+# Adjust based on your infrastructure
+forwarder_timeout: 20
+aggregator_stop_timeout: 10
+
+# Log collection from files (if not using container logs)
+logs:
+  - type: file
+    path: /var/log/co-ownership-backend/*.log
+    service: co-ownership-backend
+    source: rust
+    tags:
+      - env:${DD_ENV:-production}
+  
+  - type: file
+    path: /var/log/solana-monitor/*.log
+    service: solana-monitor
+    source: solana
+    tags:
+      - env:${DD_ENV:-production}
+      - blockchain:solana
+
+# Compliance and security
+# Scrub sensitive data from logs
+log_processing_rules:
+  - type: mask_sequences
+    name: mask_private_keys
+    pattern: "private_key\":\\s*\"[^\"]+\""
+    replace_placeholder: "private_key\":\"***\""
+  
+  - type: mask_sequences
+    name: mask_wallet_seeds
+    pattern: "seed\":\\s*\"[^\"]+\""
+    replace_placeholder: "seed\":\"***\""
+  
+  - type: mask_sequences
+    name: mask_passwords
+    pattern: "password\":\\s*\"[^\"]+\""
+    replace_placeholder: "password\":\"***\""

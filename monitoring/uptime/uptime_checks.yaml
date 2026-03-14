@@ -1,0 +1,306 @@
+# Uptime Monitoring Configuration
+
+# HTTP Endpoint Checks
+http_checks:
+  - name: "Backend API Health"
+    url: "https://api.co-ownership.example.com/health"
+    method: "GET"
+    interval: 60  # seconds
+    timeout: 10   # seconds
+    expected_status: 200
+    expected_body_contains: "healthy"
+    locations:
+      - "us-east-1"
+      - "us-west-2"
+      - "eu-west-1"
+      - "ap-southeast-1"
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "pagerduty"
+        service: "backend-api"
+      - type: "email"
+        recipients: ["oncall@example.com"]
+    tags:
+      - "service:backend"
+      - "critical:true"
+      
+  - name: "Frontend Application"
+    url: "https://app.co-ownership.example.com"
+    method: "GET"
+    interval: 60
+    timeout: 10
+    expected_status: 200
+    expected_body_contains: "<title>"
+    locations:
+      - "us-east-1"
+      - "eu-west-1"
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "email"
+        recipients: ["frontend-team@example.com"]
+    tags:
+      - "service:frontend"
+      - "critical:true"
+      
+  - name: "Asset Listing API"
+    url: "https://api.co-ownership.example.com/api/assets"
+    method: "GET"
+    interval: 120
+    timeout: 15
+    expected_status: 200
+    headers:
+      Authorization: "Bearer ${MONITORING_API_TOKEN}"
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+    tags:
+      - "service:backend"
+      - "endpoint:assets"
+      
+  - name: "Payment Service Health"
+    url: "https://api.co-ownership.example.com/api/payments/health"
+    method: "GET"
+    interval: 60
+    timeout: 10
+    expected_status: 200
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "pagerduty"
+        service: "payment-service"
+    tags:
+      - "service:payment"
+      - "critical:true"
+
+# SSL Certificate Monitoring
+ssl_checks:
+  - name: "API SSL Certificate"
+    domain: "api.co-ownership.example.com"
+    check_interval: 86400  # daily
+    expiry_warning_days: 30
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "email"
+        recipients: ["devops@example.com"]
+        
+  - name: "Frontend SSL Certificate"
+    domain: "app.co-ownership.example.com"
+    check_interval: 86400
+    expiry_warning_days: 30
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "email"
+        recipients: ["devops@example.com"]
+
+# Database Connectivity Checks
+database_checks:
+  - name: "PostgreSQL Primary"
+    type: "postgres"
+    host: "${DATABASE_HOST}"
+    port: 5432
+    database: "co_ownership_marketplace"
+    username: "${DATABASE_USER}"
+    password: "${DATABASE_PASSWORD}"
+    interval: 60
+    timeout: 5
+    query: "SELECT 1"
+    alerts:
+      - type: "pagerduty"
+        service: "database"
+      - type: "slack"
+        channel: "#alerts"
+    tags:
+      - "database:postgres"
+      - "critical:true"
+      
+  - name: "Redis Cache"
+    type: "redis"
+    host: "${REDIS_HOST}"
+    port: 6379
+    interval: 60
+    timeout: 5
+    command: "PING"
+    expected_response: "PONG"
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+    tags:
+      - "cache:redis"
+      - "critical:true"
+
+# Blockchain RPC Endpoint Checks
+blockchain_checks:
+  - name: "Solana RPC Mainnet"
+    type: "http"
+    url: "${SOLANA_RPC_URL}"
+    method: "POST"
+    interval: 120
+    timeout: 10
+    headers:
+      Content-Type: "application/json"
+    body: |
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getHealth"
+      }
+    expected_status: 200
+    expected_body_contains: '"result":"ok"'
+    alerts:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+      - type: "pagerduty"
+        service: "blockchain-rpc"
+    tags:
+      - "blockchain:solana"
+      - "critical:true"
+      
+  - name: "Ethereum RPC"
+    type: "http"
+    url: "${ETHEREUM_RPC_URL}"
+    method: "POST"
+    interval: 120
+    timeout: 10
+    headers:
+      Content-Type: "application/json"
+    body: |
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_blockNumber",
+        "params": []
+      }
+    expected_status: 200
+    expected_body_contains: '"result":"0x'
+    alerts:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+    tags:
+      - "blockchain:ethereum"
+      - "critical:true"
+      
+  - name: "Bitcoin RPC"
+    type: "http"
+    url: "${BITCOIN_RPC_URL}"
+    method: "POST"
+    interval: 120
+    timeout: 10
+    headers:
+      Content-Type: "application/json"
+    auth:
+      username: "${BITCOIN_RPC_USER}"
+      password: "${BITCOIN_RPC_PASSWORD}"
+    body: |
+      {
+        "jsonrpc": "1.0",
+        "id": "uptime-check",
+        "method": "getblockchaininfo",
+        "params": []
+      }
+    expected_status: 200
+    expected_body_contains: '"result":'
+    alerts:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+    tags:
+      - "blockchain:bitcoin"
+      - "critical:true"
+
+# External Service Checks
+external_service_checks:
+  - name: "Sumsub KYC API"
+    url: "https://api.sumsub.com/resources/healthcheck"
+    method: "GET"
+    interval: 300
+    timeout: 10
+    expected_status: 200
+    alerts:
+      - type: "slack"
+        channel: "#compliance-alerts"
+    tags:
+      - "external:sumsub"
+      - "service:kyc"
+      
+  - name: "Chainalysis AML API"
+    url: "https://api.chainalysis.com/api/health"
+    method: "GET"
+    interval: 300
+    timeout: 10
+    headers:
+      Token: "${CHAINALYSIS_API_KEY}"
+    expected_status: 200
+    alerts:
+      - type: "slack"
+        channel: "#compliance-alerts"
+    tags:
+      - "external:chainalysis"
+      - "service:aml"
+
+# Synthetic Transaction Monitoring
+synthetic_checks:
+  - name: "End-to-End Asset Listing"
+    type: "synthetic"
+    interval: 3600  # hourly
+    timeout: 60
+    steps:
+      - name: "Login"
+        action: "POST"
+        url: "https://api.co-ownership.example.com/api/auth/login"
+        body: |
+          {
+            "email": "${TEST_USER_EMAIL}",
+            "wallet_signature": "${TEST_WALLET_SIGNATURE}"
+          }
+        extract:
+          token: "$.token"
+          
+      - name: "Create Asset Listing"
+        action: "POST"
+        url: "https://api.co-ownership.example.com/api/assets"
+        headers:
+          Authorization: "Bearer {{token}}"
+        body: |
+          {
+            "asset_type": "REAL_ESTATE",
+            "title": "Test Asset",
+            "valuation": 100000,
+            "fraction_count": 100
+          }
+        expected_status: 201
+        
+      - name: "Verify Asset Created"
+        action: "GET"
+        url: "https://api.co-ownership.example.com/api/assets"
+        headers:
+          Authorization: "Bearer {{token}}"
+        expected_status: 200
+        expected_body_contains: "Test Asset"
+    alerts:
+      - type: "slack"
+        channel: "#alerts"
+      - type: "email"
+        recipients: ["backend-team@example.com"]
+    tags:
+      - "synthetic:true"
+      - "flow:asset-listing"
+
+# Alert Configuration
+alert_settings:
+  # Number of consecutive failures before alerting
+  failure_threshold: 2
+  
+  # Recovery notification
+  send_recovery_notification: true
+  
+  # Escalation policy
+  escalation:
+    - delay: 0
+      notify: ["slack"]
+    - delay: 300  # 5 minutes
+      notify: ["pagerduty"]
+    - delay: 900  # 15 minutes
+      notify: ["email", "pagerduty"]

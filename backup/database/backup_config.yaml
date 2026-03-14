@@ -1,0 +1,141 @@
+# PostgreSQL Backup Configuration
+
+backup:
+  # Backup schedule
+  schedule:
+    full_backup: "0 3 * * *"  # Daily at 3 AM UTC
+    incremental: "0 */6 * * *"  # Every 6 hours
+    wal_archiving: continuous
+  
+  # Retention policies
+  retention:
+    full_backups: 30  # days
+    wal_archives: 7   # days
+    monthly_backups: 12  # months (first backup of each month)
+    yearly_backups: 5    # years (first backup of each year)
+  
+  # Storage configuration
+  storage:
+    primary:
+      type: s3
+      bucket: co-ownership-backups
+      region: us-east-1
+      path: database/postgresql
+      encryption: AES256
+      storage_class: STANDARD
+    
+    archive:
+      type: s3
+      bucket: co-ownership-backups-archive
+      region: us-west-2
+      path: database/postgresql
+      encryption: AES256
+      storage_class: GLACIER
+      transition_days: 30  # Move to Glacier after 30 days
+  
+  # Backup options
+  options:
+    compression: gzip
+    compression_level: 6
+    parallel_jobs: 4
+    verify_after_backup: true
+    checksum: sha256
+  
+  # Database connection
+  database:
+    host: ${DB_HOST}
+    port: 5432
+    database: co_ownership_marketplace
+    user: ${DB_BACKUP_USER}
+    password: ${DB_BACKUP_PASSWORD}
+  
+  # WAL archiving
+  wal_archiving:
+    enabled: true
+    archive_command: "aws s3 cp %p s3://co-ownership-backups/database/wal/%f --region us-east-1"
+    archive_timeout: 300  # seconds
+  
+  # Monitoring
+  monitoring:
+    cloudwatch:
+      enabled: true
+      namespace: CoOwnership/Backups
+      metrics:
+        - backup_duration
+        - backup_size
+        - backup_success
+    
+    datadog:
+      enabled: true
+      tags:
+        - env:production
+        - service:database-backup
+    
+    alerts:
+      - name: backup_failed
+        condition: backup_success == 0
+        severity: critical
+        notification: pagerduty
+      
+      - name: backup_duration_high
+        condition: backup_duration > 3600
+        severity: warning
+        notification: slack
+      
+      - name: backup_size_anomaly
+        condition: abs(backup_size - avg_backup_size) > 2 * stddev_backup_size
+        severity: warning
+        notification: slack
+
+# Point-in-Time Recovery (PITR) configuration
+pitr:
+  enabled: true
+  wal_level: replica
+  archive_mode: on
+  max_wal_senders: 3
+  wal_keep_size: 1GB
+
+# Restore configuration
+restore:
+  # Restore validation
+  validation:
+    enabled: true
+    checks:
+      - schema_integrity
+      - data_consistency
+      - foreign_key_constraints
+      - index_validity
+  
+  # Restore options
+  options:
+    parallel_jobs: 4
+    verify_checksums: true
+    skip_tablespaces: false
+  
+  # Post-restore actions
+  post_restore:
+    - analyze_database
+    - rebuild_indexes
+    - update_statistics
+    - verify_replication
+
+# Backup verification
+verification:
+  enabled: true
+  schedule: "0 4 * * 0"  # Weekly on Sunday at 4 AM
+  
+  tests:
+    - name: restore_to_staging
+      description: Restore latest backup to staging environment
+      steps:
+        - restore_backup
+        - verify_schema
+        - verify_data_integrity
+        - run_smoke_tests
+    
+    - name: pitr_test
+      description: Test point-in-time recovery
+      steps:
+        - restore_to_specific_time
+        - verify_data_consistency
+        - compare_with_production

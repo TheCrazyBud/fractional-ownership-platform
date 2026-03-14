@@ -1,0 +1,199 @@
+# Warning Alerts - Important but not critical (Slack notifications)
+
+alerts:
+  - name: "Elevated Error Rate"
+    type: "metric alert"
+    query: "sum(last_10m):sum:http.errors{service:co-ownership-backend,status_code:5*}.as_count() > 20"
+    message: |
+      {{#is_alert}}
+      WARNING: Elevated error rate on {{service.name}}
+      
+      Error count: {{value}} in last 10 minutes
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Error rate is back to normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:backend"
+    priority: 2
+    
+  - name: "Slow API Response Time"
+    type: "metric alert"
+    query: "avg(last_10m):avg:http.response_time{service:co-ownership-backend} > 1000"
+    message: |
+      {{#is_alert}}
+      WARNING: API response time is elevated
+      
+      Average response time: {{value}}ms
+      Threshold: 1000ms
+      
+      Check database query performance and cache hit rates.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: API response time is back to normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:backend"
+    priority: 2
+    
+  - name: "Low Cache Hit Rate"
+    type: "metric alert"
+    query: "avg(last_15m):avg:cache.hit_rate{service:co-ownership-backend} < 70"
+    message: |
+      {{#is_alert}}
+      WARNING: Redis cache hit rate is low
+      
+      Hit rate: {{value}}%
+      Expected: >70%
+      
+      Check cache configuration and TTL settings.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Cache hit rate is back to normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:backend"
+    priority: 2
+    
+  - name: "Oracle Price Divergence"
+    type: "metric alert"
+    query: "avg(last_5m):avg:oracle.price_divergence{service:co-ownership-backend} > 5"
+    message: |
+      {{#is_alert}}
+      WARNING: Oracle price divergence detected
+      
+      Divergence: {{value}}%
+      Threshold: 5%
+      
+      Manual review required for payment processing.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Oracle prices are aligned
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:blockchain"
+    priority: 2
+    
+  - name: "High Database Query Time"
+    type: "metric alert"
+    query: "avg(last_10m):avg:database.query_time{service:co-ownership-backend} > 500"
+    message: |
+      {{#is_alert}}
+      WARNING: Database queries are slow
+      
+      Average query time: {{value}}ms
+      Threshold: 500ms
+      
+      Check for missing indexes or slow queries.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Database query time is back to normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:backend"
+    priority: 2
+    
+  - name: "KYC Verification Failures"
+    type: "metric alert"
+    query: "sum(last_1h):sum:kyc.verification_failed{service:co-ownership-backend}.as_count() > 10"
+    message: |
+      {{#is_alert}}
+      WARNING: High KYC verification failure rate
+      
+      Failed verifications: {{value}} in last hour
+      
+      Check Sumsub integration and service status.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: KYC verification failure rate is normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:compliance"
+    priority: 2
+    
+  - name: "Unusual User Registration Spike"
+    type: "anomaly"
+    query: "avg(last_4h):anomalies(sum:user.registered{service:co-ownership-backend}.as_count(), 'basic', 2, direction='above', interval=60, alert_window='last_15m', count_default_zero='true') >= 1"
+    message: |
+      {{#is_alert}}
+      WARNING: Unusual spike in user registrations
+      
+      This could indicate:
+      - Marketing campaign success
+      - Bot activity
+      - Potential attack
+      
+      Review registration patterns and sources.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: User registration rate is back to normal
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:security"
+    priority: 2
+    
+  - name: "Solana RPC Rate Limiting"
+    type: "metric alert"
+    query: "sum(last_10m):sum:solana.rpc.rate_limited{service:co-ownership-backend}.as_count() > 5"
+    message: |
+      {{#is_alert}}
+      WARNING: Solana RPC rate limiting detected
+      
+      Rate limited requests: {{value}} in last 10 minutes
+      
+      Consider upgrading RPC plan or implementing request batching.
+      
+      @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Solana RPC rate limiting has stopped
+      @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:warning"
+      - "team:blockchain"
+    priority: 2

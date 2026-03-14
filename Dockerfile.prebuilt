@@ -1,0 +1,31 @@
+# Dockerfile for pre-built backend binary
+FROM debian:bookworm-slim
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    libssl3 \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create app user
+RUN useradd -m -u 1000 app
+
+# Create app directory
+WORKDIR /app
+
+# Copy pre-built binary from local target directory
+COPY target/release/backend /app/backend
+
+# Set ownership
+RUN chown app:app /app/backend && chmod +x /app/backend
+
+# Switch to app user
+USER app
+
+# Expose port
+EXPOSE 8080
+
+# Run the application
+CMD ["/app/backend"]

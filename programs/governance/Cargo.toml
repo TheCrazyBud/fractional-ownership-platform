@@ -1,0 +1,27 @@
+[package]
+name = "governance"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "governance"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = { workspace = true }
+anchor-spl = "0.29"
+
+[dev-dependencies]
+proptest = { workspace = true }
+tokio = { version = "1", features = ["full"] }
+solana-program-test = "1.18.25"
+solana-sdk = "1.18.25"

@@ -1,0 +1,357 @@
+# Solana Program Monitoring Configuration
+
+# Program Addresses (to be updated with actual deployed addresses)
+programs:
+  ownership_token:
+    address: "${OWNERSHIP_TOKEN_PROGRAM_ID}"
+    name: "Ownership Token Program"
+    monitor_instructions:
+      - "initialize_asset"
+      - "mint_tokens"
+      - "transfer_with_restrictions"
+      - "distribute_revenue"
+    critical: true
+    
+  escrow:
+    address: "${ESCROW_PROGRAM_ID}"
+    name: "Escrow Program"
+    monitor_instructions:
+      - "create_sell_order"
+      - "fill_buy_order"
+      - "cancel_order"
+    critical: true
+    
+  governance:
+    address: "${GOVERNANCE_PROGRAM_ID}"
+    name: "Governance Program"
+    monitor_instructions:
+      - "create_proposal"
+      - "cast_vote"
+      - "execute_proposal"
+    critical: true
+    
+  multisig:
+    address: "${MULTISIG_PROGRAM_ID}"
+    name: "MultiSig Program"
+    monitor_instructions:
+      - "submit_transaction"
+      - "confirm_transaction"
+      - "execute_transaction"
+    critical: true
+
+# Log Monitoring Configuration
+log_monitoring:
+  # RPC endpoint for log streaming
+  rpc_url: "${SOLANA_RPC_URL}"
+  
+  # WebSocket endpoint for real-time logs
+  ws_url: "${SOLANA_WS_URL}"
+  
+  # Commitment level
+  commitment: "confirmed"
+  
+  # Log retention
+  retention_days: 90
+  
+  # Batch size for log processing
+  batch_size: 100
+
+# Metrics to Track
+metrics:
+  - name: "transaction_success_rate"
+    description: "Percentage of successful transactions"
+    type: "gauge"
+    calculation: "success_count / total_count * 100"
+    alert_threshold: 95  # Alert if below 95%
+    
+  - name: "transaction_count"
+    description: "Total number of transactions"
+    type: "counter"
+    by_instruction: true
+    
+  - name: "transaction_failure_count"
+    description: "Number of failed transactions"
+    type: "counter"
+    by_instruction: true
+    by_error_code: true
+    
+  - name: "compute_units_used"
+    description: "Compute units consumed per transaction"
+    type: "histogram"
+    by_instruction: true
+    alert_threshold: 1200000  # Alert if approaching limit
+    
+  - name: "transaction_fee"
+    description: "Transaction fee in lamports"
+    type: "histogram"
+    by_instruction: true
+    
+  - name: "instruction_execution_time"
+    description: "Time to execute instruction"
+    type: "histogram"
+    by_instruction: true
+    
+  - name: "account_data_size"
+    description: "Size of account data"
+    type: "gauge"
+    by_account_type: true
+
+# Error Tracking
+error_tracking:
+  # Track specific error codes
+  track_errors:
+    - code: 0
+      name: "InsufficientFunds"
+      severity: "warning"
+      
+    - code: 1
+      name: "InvalidInstruction"
+      severity: "critical"
+      
+    - code: 2
+      name: "InvalidAccountData"
+      severity: "critical"
+      
+    - code: 3
+      name: "AccountAlreadyInitialized"
+      severity: "warning"
+      
+    - code: 4
+      name: "UninitializedAccount"
+      severity: "critical"
+      
+    - code: 5
+      name: "NotEnoughAccountKeys"
+      severity: "critical"
+      
+    - code: 6
+      name: "AccountBorrowFailed"
+      severity: "critical"
+      
+    - code: 7
+      name: "MaxSeedLengthExceeded"
+      severity: "warning"
+      
+    - code: 8
+      name: "InvalidSeeds"
+      severity: "critical"
+      
+    - code: 100
+      name: "TransferRestricted"
+      severity: "info"
+      description: "Transfer blocked by compliance rules"
+      
+    - code: 101
+      name: "InsufficientBalance"
+      severity: "warning"
+      
+    - code: 102
+      name: "InvalidOwner"
+      severity: "critical"
+      
+    - code: 103
+      name: "QuorumNotReached"
+      severity: "info"
+      
+    - code: 104
+      name: "ProposalNotActive"
+      severity: "warning"
+  
+  # Alert on error spikes
+  error_spike_threshold: 10  # Alert if >10 errors in 5 minutes
+  error_spike_window: 300    # 5 minutes
+
+# Performance Monitoring
+performance:
+  # Track slow transactions
+  slow_transaction_threshold: 5000  # milliseconds
+  
+  # Track compute unit usage
+  high_compute_threshold: 1000000  # 1M compute units
+  
+  # Track account rent
+  monitor_rent_exempt: true
+  rent_alert_threshold: 0.01  # Alert if account balance < 0.01 SOL
+
+# Alerts
+alerts:
+  - name: "High Transaction Failure Rate"
+    condition: "transaction_failure_count > 10 in 5m"
+    severity: "critical"
+    notifications:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+      - type: "pagerduty"
+        service: "solana-programs"
+    message: |
+      High failure rate detected for Solana program transactions
+      
+      Program: {{program_name}}
+      Instruction: {{instruction_name}}
+      Failures: {{failure_count}}
+      
+      Check program logs: https://explorer.solana.com/address/{{program_address}}
+      
+  - name: "Compute Units Near Limit"
+    condition: "compute_units_used > 1200000"
+    severity: "warning"
+    notifications:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+    message: |
+      Transaction approaching compute unit limit
+      
+      Program: {{program_name}}
+      Instruction: {{instruction_name}}
+      Compute Units: {{compute_units}}
+      Limit: 1,400,000
+      
+      Consider optimizing the instruction.
+      
+  - name: "Program Upgrade Detected"
+    condition: "program_upgrade_detected"
+    severity: "info"
+    notifications:
+      - type: "slack"
+        channel: "#deployments"
+    message: |
+      Solana program upgrade detected
+      
+      Program: {{program_name}}
+      New Version: {{new_version}}
+      Upgraded By: {{upgrade_authority}}
+      Transaction: {{transaction_signature}}
+      
+  - name: "Unusual Transaction Volume"
+    condition: "transaction_count > avg(24h) * 3"
+    severity: "warning"
+    notifications:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+    message: |
+      Unusual transaction volume detected
+      
+      Program: {{program_name}}
+      Current Rate: {{current_rate}} tx/min
+      Normal Rate: {{average_rate}} tx/min
+      
+      This could indicate:
+      - Increased platform usage (good!)
+      - Bot activity
+      - Potential attack
+      
+  - name: "Account Rent Depletion"
+    condition: "account_balance < rent_exempt_minimum"
+    severity: "critical"
+    notifications:
+      - type: "slack"
+        channel: "#blockchain-alerts"
+      - type: "pagerduty"
+        service: "solana-programs"
+    message: |
+      Program account rent is depleting
+      
+      Account: {{account_address}}
+      Current Balance: {{balance}} SOL
+      Rent Exempt Minimum: {{rent_minimum}} SOL
+      
+      Fund the account immediately to prevent data loss!
+
+# Log Parsing Rules
+log_parsing:
+  # Extract custom log messages
+  patterns:
+    - name: "token_transfer"
+      pattern: "Program log: Transfer: from=(?P<from>\\w+) to=(?P<to>\\w+) amount=(?P<amount>\\d+)"
+      extract:
+        - from
+        - to
+        - amount
+      
+    - name: "proposal_created"
+      pattern: "Program log: Proposal created: id=(?P<proposal_id>\\d+) type=(?P<type>\\w+)"
+      extract:
+        - proposal_id
+        - type
+      
+    - name: "vote_cast"
+      pattern: "Program log: Vote cast: proposal=(?P<proposal_id>\\d+) voter=(?P<voter>\\w+) support=(?P<support>\\w+)"
+      extract:
+        - proposal_id
+        - voter
+        - support
+      
+    - name: "revenue_distributed"
+      pattern: "Program log: Revenue distributed: asset=(?P<asset_id>\\w+) amount=(?P<amount>\\d+)"
+      extract:
+        - asset_id
+        - amount
+
+# Dashboard Configuration
+dashboards:
+  - name: "Solana Program Overview"
+    widgets:
+      - type: "timeseries"
+        title: "Transaction Success Rate"
+        metric: "transaction_success_rate"
+        
+      - type: "counter"
+        title: "Total Transactions (24h)"
+        metric: "transaction_count"
+        timeframe: "24h"
+        
+      - type: "heatmap"
+        title: "Compute Units by Instruction"
+        metric: "compute_units_used"
+        group_by: "instruction"
+        
+      - type: "table"
+        title: "Recent Errors"
+        metric: "transaction_failure_count"
+        group_by: "error_code"
+        limit: 10
+        
+      - type: "timeseries"
+        title: "Transaction Fees"
+        metric: "transaction_fee"
+        
+      - type: "gauge"
+        title: "Account Rent Status"
+        metric: "account_balance"
+        threshold: "rent_exempt_minimum"
+
+# Export Configuration
+export:
+  # Export logs to external systems
+  destinations:
+    - type: "datadog"
+      enabled: true
+      api_key: "${DATADOG_API_KEY}"
+      tags:
+        - "source:solana"
+        - "service:co-ownership-programs"
+      
+    - type: "s3"
+      enabled: true
+      bucket: "co-ownership-solana-logs"
+      prefix: "program-logs/"
+      compression: "gzip"
+      
+    - type: "elasticsearch"
+      enabled: false
+      endpoint: "${ELASTICSEARCH_URL}"
+      index: "solana-program-logs"
+
+# Indexing Configuration
+indexing:
+  # Index program accounts for quick lookup
+  index_accounts: true
+  
+  # Index transactions by instruction
+  index_by_instruction: true
+  
+  # Index by signer
+  index_by_signer: true
+  
+  # Full-text search on logs
+  enable_search: true

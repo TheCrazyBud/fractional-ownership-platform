@@ -1,0 +1,3699 @@
+﻿cargo :    Compiling backend v0.1.0 
+(D:\Fractional Ownership\backend)
+At line:1 char:1
++ cargo test --no-run 2>&1 | 
+Out-File -FilePath 
+compilation_errors3.txt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSp 
+   ecified: (   Compiling ba...ers  
+  hip\backend):String) [], Remote   
+ Exception
+    + FullyQualifiedErrorId : Nativ 
+   eCommandError
+ 
+warning: unused imports: 
+`DetermineJurisdictionResponse` and 
+`EligibilityResult`
+ --> backend\src\handlers\jurisdicti
+on.rs:4:37
+  |
+4 | use crate::services::jurisdictio
+n::{DetermineJurisdictionResponse, 
+EligibilityResult, Jurisdiction};
+  |                                 
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  
+^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` 
+on by default
+
+warning: unused imports: 
+`AssetType`, `Location`, and 
+`VerificationStatus`
+ --> 
+backend\src\handlers\asset.rs:3:35
+  |
+3 | use 
+crate::models::asset::{Asset, 
+AssetType, CreateAssetRequest, 
+Location, VerificationStatus};
+  |                                 
+  ^^^^^^^^^                      
+^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`rust_decimal::Decimal`
+ --> 
+backend\src\handlers\asset.rs:9:5
+  |
+9 | use rust_decimal::Decimal;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`SpvEntityType`
+ --> 
+backend\src\handlers\spv.rs:3:49
+  |
+3 | use crate::models::spv::{CreateS
+pvRequest, Spv, SpvEntityType, 
+SpvStatus, UpdateSpvRequest};
+  |                                 
+                ^^^^^^^^^^^^^
+
+warning: unused import: `Serialize`
+ --> backend\src\handlers\accredited
+_investor.rs:6:26
+  |
+6 | use serde::{Deserialize, 
+Serialize};
+  |                          
+^^^^^^^^^
+
+warning: unused import: `Serialize`
+ --> backend\src\handlers\withdrawal
+.rs:6:26
+  |
+6 | use serde::{Deserialize, 
+Serialize};
+  |                          
+^^^^^^^^^
+
+warning: unused imports: `DateTime` 
+and `Utc`
+ --> backend\src\models\auth.rs:1:14
+  |
+1 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `uuid::Uuid`
+ --> backend\src\models\auth.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `DateTime`
+ --> backend\src\repositories\revenu
+e.rs:3:14
+  |
+3 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^
+
+warning: unused import: 
+`VerificationStatus`
+ --> backend\src\repositories\accred
+ited_investor.rs:2:74
+  |
+2 | use crate::models::accredited_in
+vestor::{AccreditedInvestorVerificat
+ion, VerificationStatus};
+  |                                 
+                                    
+     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`chrono::Utc`
+ --> backend\src\repositories\damage
+.rs:3:5
+  |
+3 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused imports: 
+`AssetType` and `Location`
+ --> 
+backend\src\services\asset.rs:2:35
+  |
+2 | use 
+crate::models::asset::{Asset, 
+AssetType, CreateAssetRequest, 
+Location};
+  |                                 
+  ^^^^^^^^^                      
+^^^^^^^^
+
+warning: unused import: `crate::repo
+sitories::verification::Verification
+Repository`
+ --> 
+backend\src\services\asset.rs:8:5
+  |
+8 | use crate::repositories::verific
+ation::VerificationRepository;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: 
+`Deserialize` and `Serialize`
+ --> 
+backend\src\services\spv.rs:6:13
+  |
+6 | use serde::{Deserialize, 
+Serialize};
+  |             ^^^^^^^^^^^  
+^^^^^^^^^
+
+warning: unused import: 
+`chrono::Utc`
+ --> 
+backend\src\services\market.rs:9:5
+  |
+9 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused import: 
+`BookingStatus`
+ --> 
+backend\src\services\booking.rs:3:61
+  |
+3 |     AllocationResponse, 
+AllocationSummary, BookingConflict, 
+BookingStatus, 
+CancelBookingResponse,
+  |                                 
+                            
+^^^^^^^^^^^^^
+
+warning: unused import: `Datelike`
+ --> backend\src\services\investment
+_limits.rs:8:24
+  |
+8 | use chrono::{DateTime, 
+Datelike, Duration, Utc};
+  |                        ^^^^^^^^
+
+warning: unused import: `error`
+  --> backend\src\services\investmen
+t_limits.rs:11:15
+   |
+11 | use tracing::{error, info, 
+warn};
+   |               ^^^^^
+
+warning: unused import: `Duration`
+ --> backend\src\services\risk_scori
+ng.rs:6:14
+  |
+6 | use chrono::{Duration, Utc};
+  |              ^^^^^^^^
+
+warning: unused import: 
+`std::collections::HashMap`
+ --> backend\src\services\anomaly_de
+tection.rs:7:5
+  |
+7 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Utc`
+ --> backend\src\services\wallet_whi
+telisting.rs:5:24
+  |
+5 | use chrono::{Duration, Utc, 
+Local};
+  |                        ^^^
+
+warning: unused import: 
+`chrono::Utc`
+ --> backend\src\services\damage_rep
+orting.rs:7:5
+  |
+7 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused import: 
+`crate::models::asset::Asset`
+ --> backend\src\services\deposit_ca
+lculation.rs:2:5
+  |
+2 | use crate::models::asset::Asset;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::mode
+ls::booking::UsageBooking`
+ --> backend\src\services\deposit_ca
+lculation.rs:3:5
+  |
+3 | use crate::models::booking::Usag
+eBooking;
+  |     
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`PaymentStatus`
+ --> backend\src\services\deposit_pa
+yment.rs:3:44
+  |
+3 | use crate::models::payment::{Pay
+mentChain, PaymentStatus};
+  |                                 
+           ^^^^^^^^^^^^^
+
+error[E0422]: cannot find struct, 
+variant or union type 
+`TokenTransferResult` in this scope
+  --> backend\src\services\payment_t
+oken_transfer_test.rs:88:22
+   |
+88 |         let result = 
+TokenTransferResult {
+   |                      
+^^^^^^^^^^^^^^^^^^^ not found in 
+this scope
+   |
+help: consider importing this struct
+   |
+ 8 +     use crate::services::paymen
+t::TokenTransferResult;
+   |
+
+error[E0422]: cannot find struct, 
+variant or union type 
+`TokenTransferResult` in this scope
+   --> backend\src\services\payment_
+token_transfer_test.rs:261:22
+    |
+261 |         let result = 
+TokenTransferResult {
+    |                      
+^^^^^^^^^^^^^^^^^^^ not found in 
+this scope
+    |
+help: consider importing this struct
+    |
+  8 +     use crate::services::payme
+nt::TokenTransferResult;
+    |
+
+error[E0412]: cannot find type 
+`TokenTransferResult` in this scope
+   --> backend\src\services\payment_
+token_transfer_test.rs:277:34
+    |
+277 |         let deserialized: 
+Result<TokenTransferResult, _> = 
+serde_json::from_str(&json_str);
+    |                               
+   ^^^^^^^^^^^^^^^^^^^ not found in 
+this scope
+    |
+help: consider importing this struct
+    |
+  8 +     use crate::services::payme
+nt::TokenTransferResult;
+    |
+
+warning: unused import: 
+`rust_decimal::Decimal`
+   --> 
+backend\src\clients\edgar.rs:361:9
+    |
+361 |     use rust_decimal::Decimal;
+    |         ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: 
+`#[warn(unused_imports)]` on by 
+default
+
+warning: unused imports: 
+`DetermineJurisdictionResponse` and 
+`EligibilityResult`
+ --> backend\src\handlers\jurisdicti
+on.rs:4:37
+  |
+4 | use crate::services::jurisdictio
+n::{DetermineJurisdictionResponse, 
+EligibilityResult, Jurisdiction};
+  |                                 
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  
+^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `App` and 
+`test`
+   --> backend\src\handlers\governan
+ce.rs:265:21
+    |
+265 |     use actix_web::{test, 
+App};
+    |                     ^^^^  ^^^
+
+warning: unused import: `super::*`
+   --> backend\src\handlers\booking.
+rs:188:9
+    |
+188 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: `super::*`
+   --> 
+backend\src\middleware\auth.rs:103:9
+    |
+103 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\middleware\transa
+ction_monitor.rs:148:9
+    |
+148 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\repositories\pric
+e_history.rs:527:9
+    |
+527 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`rust_decimal_macros::dec`
+   --> backend\src\repositories\pric
+e_history.rs:528:9
+    |
+528 |     use 
+rust_decimal_macros::dec;
+    |         
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\repositories\book
+ing.rs:318:9
+    |
+318 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`chrono::Duration`
+   --> backend\src\repositories\book
+ing.rs:319:9
+    |
+319 |     use chrono::Duration;
+    |         ^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`rust_decimal_macros::dec`
+   --> backend\src\repositories\book
+ing.rs:320:9
+    |
+320 |     use 
+rust_decimal_macros::dec;
+    |         
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\repositories\accr
+edited_investor.rs:364:9
+    |
+364 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\repositories\secu
+rities_exemption.rs:298:9
+    |
+298 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`std::path::PathBuf`
+   --> 
+backend\src\services\asset.rs:581:9
+    |
+581 |     use std::path::PathBuf;
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`rust_decimal_macros::dec`
+    --> backend\src\services\payment
+.rs:2514:9
+     |
+2514 |     use 
+rust_decimal_macros::dec;
+     |         
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::serv
+ices::payment::PaymentService`
+ --> backend\src\services\payment_to
+ken_transfer_test.rs:9:9
+  |
+9 |     use crate::services::payment
+::PaymentService;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`std::str::FromStr`
+  --> backend\src\services\payment_t
+oken_transfer_test.rs:13:9
+   |
+13 |     use std::str::FromStr;
+   |         ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::repo
+sitories::asset::AssetRepository`
+  --> backend\src\services\payment_d
+ouble_spend_test.rs:11:5
+   |
+11 | use crate::repositories::asset:
+:AssetRepository;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::repo
+sitories::payment::PaymentRepository
+`
+  --> backend\src\services\payment_d
+ouble_spend_test.rs:12:5
+   |
+12 | use crate::repositories::paymen
+t::PaymentRepository;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`rust_decimal_macros::dec`
+  --> backend\src\services\payment_d
+ouble_spend_test.rs:14:5
+   |
+14 | use rust_decimal_macros::dec;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::mode
+ls::compliance::ComplianceRecordType
+`
+ --> backend\src\services\jurisdicti
+on_test.rs:2:5
+  |
+2 | use crate::models::compliance::C
+omplianceRecordType;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`std::net::IpAddr`
+ --> backend\src\services\jurisdicti
+on_test.rs:6:5
+  |
+6 | use std::net::IpAddr;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`crate::models::asset::Location`
+   --> backend\src\services\verifica
+tion.rs:409:9
+    |
+409 |     use 
+crate::models::asset::Location;
+    |         
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: 
+`AssetType`, `Asset`, and 
+`VerificationStatus`
+   --> backend\src\services\market.r
+s:715:32
+    |
+715 |     use 
+crate::models::asset::{Asset, 
+AssetType, VerificationStatus};
+    |                               
+ ^^^^^  ^^^^^^^^^  
+^^^^^^^^^^^^^^^^^^
+
+warning: unused import: 
+`chrono::Utc`
+   --> 
+backend\src\services\market.rs:717:9
+    |
+717 |     use chrono::Utc;
+    |         ^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\services\booking.
+rs:331:9
+    |
+331 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`chrono::Duration`
+   --> backend\src\services\booking.
+rs:332:9
+    |
+332 |     use chrono::Duration;
+    |         ^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\services\deposit_
+lifecycle.rs:251:9
+    |
+251 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`chrono::Duration`
+   --> backend\src\services\deposit_
+lifecycle.rs:252:9
+    |
+252 |     use chrono::Duration;
+    |         ^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> backend\src\services\securiti
+es_exemption.rs:527:9
+    |
+527 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: 
+`rust_decimal_macros::dec`
+   --> backend\src\services\securiti
+es_exemption.rs:528:9
+    |
+528 |     use 
+rust_decimal_macros::dec;
+    |         
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: 
+`CryptoPrices` and `Payment`
+ --> backend\src\services\payment_te
+st.rs:3:34
+  |
+3 |     use crate::models::payment::
+{CryptoPrices, Payment, 
+PaymentChain, PaymentStatus};
+  |                                 
+ ^^^^^^^^^^^^  ^^^^^^^
+
+warning: unused imports: 
+`PaymentVerificationResult` and 
+`RefundResult`
+ --> backend\src\services\payment_te
+st.rs:4:106
+  |
+4 | ...mentAmounts, 
+SolanaTransaction, PaymentUpdate, 
+PaymentVerificationResult, 
+RefundResult, EthereumTransaction};
+  |                                 
+                  
+^^^^^^^^^^^^^^^^^^^^^^^^^  
+^^^^^^^^^^^^
+
+warning: unused import: 
+`chrono::Utc`
+ --> backend\src\services\payment_te
+st.rs:5:9
+  |
+5 |     use chrono::Utc;
+  |         ^^^^^^^^^^^
+
+warning: unused import: 
+`rust_decimal::Decimal`
+ --> backend\src\services\payment_te
+st.rs:6:9
+  |
+6 |     use rust_decimal::Decimal;
+  |         ^^^^^^^^^^^^^^^^^^^^^
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:48:34
+    |
+ 48 | pub fn general_rate_limiter() 
+-> Governor<IpKeyExtractor> {
+    |                               
+   ^^^^^^^^ -------------- supplied 
+1 generic argument
+    |                               
+   |
+    |                               
+   expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+ 48 | pub fn general_rate_limiter() 
+-> Governor<IpKeyExtractor, M> {
+    |                               
+                          +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:61:31
+    |
+ 61 | pub fn auth_rate_limiter() -> 
+Governor<IpKeyExtractor> {
+    |                               
+^^^^^^^^ -------------- supplied 1 
+generic argument
+    |                               
+|
+    |                               
+expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+ 61 | pub fn auth_rate_limiter() -> 
+Governor<IpKeyExtractor, M> {
+    |                               
+                       +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:74:34
+    |
+ 74 | pub fn payment_rate_limiter() 
+-> Governor<IpKeyExtractor> {
+    |                               
+   ^^^^^^^^ -------------- supplied 
+1 generic argument
+    |                               
+   |
+    |                               
+   expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+ 74 | pub fn payment_rate_limiter() 
+-> Governor<IpKeyExtractor, M> {
+    |                               
+                          +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:87:37
+    |
+ 87 | pub fn 
+compliance_rate_limiter() -> 
+Governor<IpKeyExtractor> {
+    |                               
+      ^^^^^^^^ -------------- 
+supplied 1 generic argument
+    |                               
+      |
+    |                               
+      expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+ 87 | pub fn 
+compliance_rate_limiter() -> 
+Governor<IpKeyExtractor, M> {
+    |                               
+                             +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:100:32
+    |
+100 | pub fn asset_rate_limiter() 
+-> Governor<IpKeyExtractor> {
+    |                               
+ ^^^^^^^^ -------------- supplied 1 
+generic argument
+    |                               
+ |
+    |                               
+ expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+100 | pub fn asset_rate_limiter() 
+-> Governor<IpKeyExtractor, M> {
+    |                               
+                        +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:113:37
+    |
+113 | pub fn 
+governance_rate_limiter() -> 
+Governor<IpKeyExtractor> {
+    |                               
+      ^^^^^^^^ -------------- 
+supplied 1 generic argument
+    |                               
+      |
+    |                               
+      expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+113 | pub fn 
+governance_rate_limiter() -> 
+Governor<IpKeyExtractor, M> {
+    |                               
+                             +++
+
+error[E0107]: struct takes 2 
+generic arguments but 1 generic 
+argument was supplied
+   --> backend\src\middleware\rate_l
+imit.rs:126:33
+    |
+126 | pub fn market_rate_limiter() 
+-> Governor<IpKeyExtractor> {
+    |                               
+  ^^^^^^^^ -------------- supplied 
+1 generic argument
+    |                               
+  |
+    |                               
+  expected 2 generic arguments
+    |
+note: struct defined here, with 2 
+generic parameters: `K`, `M`
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\actix-governor-0.5.0\src\lib.rs:4
+91:12
+    |
+491 | pub struct Governor<K: 
+KeyExtractor, M: RateLimitingMiddlew
+are<QuantaInstant>> {
+    |            ^^^^^^^^ -         
+       -
+help: add missing generic argument
+    |
+126 | pub fn market_rate_limiter() 
+-> Governor<IpKeyExtractor, M> {
+    |                               
+                         +++
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:850:61
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+850 |             MarketRepository::
+new(sqlx::PgPool::connect("").await.
+unwrap()),
+    |                               
+                              ^^^^^ 
+only allowed inside `async` 
+functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:851:60
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+851 |             AssetRepository::n
+ew(sqlx::PgPool::connect("").await.u
+nwrap()),
+    |                               
+                             ^^^^^ 
+only allowed inside `async` 
+functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:852:64
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+852 |             OwnershipRepositor
+y::new(sqlx::PgPool::connect("").awa
+it.unwrap()),
+    |                               
+                                 
+^^^^^ only allowed inside `async` 
+functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:853:59
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+853 |             UserRepository::ne
+w(sqlx::PgPool::connect("").await.un
+wrap()),
+    |                               
+                            ^^^^^ 
+only allowed inside `async` 
+functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:857:51
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+857 |                         sqlx::
+PgPool::connect("").await.unwrap()
+    |                               
+                    ^^^^^ only 
+allowed inside `async` functions 
+and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:859:67
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+859 |                     UserReposi
+tory::new(sqlx::PgPool::connect("").
+await.unwrap()),
+    |                               
+                                    
+^^^^^ only allowed inside `async` 
+functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\market.r
+s:871:51
+    |
+847 |     fn test_market_service_cre
+ation_with_invalid_fee() {
+    |     --------------------------
+------------------------ this is 
+not `async`
+...
+871 |                         sqlx::
+PgPool::connect("").await.unwrap()
+    |                               
+                    ^^^^^ only 
+allowed inside `async` functions 
+and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:301:77
+    |
+299 |     fn 
+test_risk_level_determination() {
+    |     
+---------------------------------- 
+this is not `async`
+300 |         let service = 
+RiskScoringService {
+301 |             risk_repo: RiskPro
+fileRepository::new(sqlx::PgPool::co
+nnect("").await.unwrap()),
+    |                               
+                                    
+          ^^^^^ only allowed inside 
+`async` functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:302:70
+    |
+299 |     fn 
+test_risk_level_determination() {
+    |     
+---------------------------------- 
+this is not `async`
+...
+302 |             user_repo: UserRep
+ository::new(sqlx::PgPool::connect("
+").await.unwrap()),
+    |                               
+                                    
+   ^^^^^ only allowed inside 
+`async` functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:303:76
+    |
+299 |     fn 
+test_risk_level_determination() {
+    |     
+---------------------------------- 
+this is not `async`
+...
+303 |             payment_repo: Paym
+entRepository::new(sqlx::PgPool::con
+nect("").await.unwrap()),
+    |                               
+                                    
+         ^^^^^ only allowed inside 
+`async` functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:315:77
+    |
+313 |     fn test_weighted_risk_scor
+e_calculation() {
+    |     --------------------------
+--------------- this is not `async`
+314 |         let service = 
+RiskScoringService {
+315 |             risk_repo: RiskPro
+fileRepository::new(sqlx::PgPool::co
+nnect("").await.unwrap()),
+    |                               
+                                    
+          ^^^^^ only allowed inside 
+`async` functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:316:70
+    |
+313 |     fn test_weighted_risk_scor
+e_calculation() {
+    |     --------------------------
+--------------- this is not `async`
+...
+316 |             user_repo: UserRep
+ository::new(sqlx::PgPool::connect("
+").await.unwrap()),
+    |                               
+                                    
+   ^^^^^ only allowed inside 
+`async` functions and blocks
+
+error[E0728]: `await` is only 
+allowed inside `async` functions 
+and blocks
+   --> backend\src\services\risk_sco
+ring.rs:317:76
+    |
+313 |     fn test_weighted_risk_scor
+e_calculation() {
+    |     --------------------------
+--------------- this is not `async`
+...
+317 |             payment_repo: Paym
+entRepository::new(sqlx::PgPool::con
+nect("").await.unwrap()),
+    |                               
+                                    
+         ^^^^^ only allowed inside 
+`async` functions and blocks
+
+warning: unused variable: `user_id`
+   --> backend\src\handlers\risk_man
+agement.rs:131:5
+    |
+131 |     user_id: web::Path<Uuid>,
+    |     ^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_user_id`
+    |
+    = note: 
+`#[warn(unused_variables)]` on by 
+default
+
+warning: unused variable: 
+`risk_service`
+   --> backend\src\handlers\risk_man
+agement.rs:132:5
+    |
+132 |     risk_service: 
+web::Data<RiskScoringService>,
+    |     ^^^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_risk_service`
+
+warning: value assigned to 
+`param_count` is never read
+   --> backend\src\repositories\asse
+t.rs:399:17
+    |
+399 |                 param_count 
++= 1;
+    |                 ^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten 
+before being read?
+    = note: 
+`#[warn(unused_assignments)]` on by 
+default
+
+warning: unused variable: 
+`damage_type`
+   --> backend\src\repositories\dama
+ge.rs:178:21
+    |
+178 |         if let 
+Some(damage_type) = 
+update.damage_type {
+    |                     
+^^^^^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_damage_type`
+
+warning: unused variable: `severity`
+   --> backend\src\repositories\dama
+ge.rs:183:21
+    |
+183 |         if let Some(severity) 
+= update.severity {
+    |                     ^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_severity`
+
+warning: unused variable: 
+`description`
+   --> backend\src\repositories\dama
+ge.rs:188:21
+    |
+188 |         if let 
+Some(description) = 
+&update.description {
+    |                     
+^^^^^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_description`
+
+warning: unused variable: 
+`estimated_cost`
+   --> backend\src\repositories\dama
+ge.rs:193:21
+    |
+193 |         if let 
+Some(estimated_cost) = 
+update.estimated_cost {
+    |                     
+^^^^^^^^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_estimated_cost`
+
+warning: unused variable: `photos`
+   --> backend\src\repositories\dama
+ge.rs:198:21
+    |
+198 |         if let Some(photos) = 
+&update.photos {
+    |                     ^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_photos`
+
+warning: unused variable: `status`
+   --> backend\src\repositories\dama
+ge.rs:203:21
+    |
+203 |         if let Some(status) = 
+update.status {
+    |                     ^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_status`
+
+warning: unused variable: `tx_hash`
+   --> backend\src\services\payment.
+rs:347:13
+    |
+347 |         let tx_hash = payment.
+tx_hash.as_ref().ok_or_else(|| {
+    |             ^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_tx_hash`
+
+warning: unused variable: 
+`wei_per_eth`
+    --> backend\src\services\payment
+.rs:1247:13
+     |
+1247 |         let wei_per_eth = U25
+6::from(1_000_000_000_000_000_000u12
+8);
+     |             ^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_wei_per_eth`
+
+warning: unused variable: 
+`on_chain_proposal_pubkey`
+   --> backend\src\services\governan
+ce.rs:113:13
+    |
+113 |         let 
+on_chain_proposal_pubkey = self
+    |             
+^^^^^^^^^^^^^^^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: 
+`_on_chain_proposal_pubkey`
+
+warning: unused variable: 
+`execution_data_bytes`
+   --> backend\src\services\governan
+ce.rs:293:13
+    |
+293 |         let 
+execution_data_bytes = 
+execution_data.map(|s| 
+s.as_bytes().to_vec());
+    |             
+^^^^^^^^^^^^^^^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_execution_data_bytes`
+
+warning: unused variable: `owner`
+   --> backend\src\services\governan
+ce.rs:535:9
+    |
+535 |         owner: &Pubkey,
+    |         ^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_owner`
+
+warning: unused variable: 
+`proposal_type`
+    --> backend\src\services\governa
+nce.rs:1030:9
+     |
+1030 |         proposal_type: 
+&ProposalType,
+     |         ^^^^^^^^^^^^^ help: 
+if this is intentional, prefix it 
+with an underscore: `_proposal_type`
+
+warning: unused variable: 
+`execution_data`
+    --> backend\src\services\governa
+nce.rs:1031:9
+     |
+1031 |         execution_data: 
+Option<&str>,
+     |         ^^^^^^^^^^^^^^ help: 
+if this is intentional, prefix it 
+with an underscore: 
+`_execution_data`
+
+warning: unused variable: `user`
+   --> 
+backend\src\services\auth.rs:140:13
+    |
+140 |         let user = 
+self.user_repo
+    |             ^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_user`
+
+warning: unused variable: `user`
+   --> backend\src\services\jurisdic
+tion.rs:156:13
+    |
+156 |         let user = self
+    |             ^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_user`
+
+warning: variable does not need to 
+be mutable
+   --> backend\src\services\jurisdic
+tion.rs:522:13
+    |
+522 |         let mut 
+required_actions = vec![];
+    |             
+----^^^^^^^^^^^^^^^^
+    |             |
+    |             help: remove this 
+`mut`
+    |
+    = note: `#[warn(unused_mut)]` 
+on by default
+
+warning: unused variable: 
+`legal_address`
+  --> 
+backend\src\services\spv.rs:33:9
+   |
+33 |         legal_address: 
+Option<&str>,
+   |         ^^^^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_legal_address`
+
+warning: unused variable: `asset`
+   --> 
+backend\src\services\spv.rs:142:13
+    |
+142 |         let asset = self
+    |             ^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_asset`
+
+warning: unused variable: 
+`ownership_contract_address`
+   --> backend\src\services\market.r
+s:303:13
+    |
+303 |         let 
+ownership_contract_address = asset
+    |             
+^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: 
+`_ownership_contract_address`
+
+warning: unused variable: 
+`asset_account_data`
+   --> backend\src\services\market.r
+s:325:13
+    |
+325 |         let 
+asset_account_data = self
+    |             
+^^^^^^^^^^^^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_asset_account_data`
+
+warning: unused variable: 
+`seller_ownership_data`
+   --> backend\src\services\market.r
+s:365:13
+    |
+365 |         let 
+seller_ownership_data = self
+    |             
+^^^^^^^^^^^^^^^^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_seller_ownership_data`
+
+warning: unused variable: 
+`buyer_compliance_result`
+   --> backend\src\services\market.r
+s:402:13
+    |
+402 |         let 
+buyer_compliance_result = self
+    |             
+^^^^^^^^^^^^^^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: 
+`_buyer_compliance_result`
+
+warning: unused variable: `reason`
+   --> backend\src\services\accredit
+ed_investor.rs:232:9
+    |
+232 |         reason: String,
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_reason`
+
+warning: unused variable: 
+`verification`
+   --> backend\src\services\accredit
+ed_investor.rs:234:13
+    |
+234 |         let verification = 
+self
+    |             ^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_verification`
+
+warning: unused variable: 
+`verification`
+   --> backend\src\services\accredit
+ed_investor.rs:769:13
+    |
+769 |         let verification = 
+self
+    |             ^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_verification`
+
+warning: unused variable: `profile`
+  --> backend\src\services\risk_scor
+ing.rs:33:17
+   |
+33 |         let mut profile = 
+match self.risk_repo.get_by_user_id(
+user_id).await? {
+   |                 ^^^^^^^ help: 
+if this is intentional, prefix it 
+with an underscore: `_profile`
+
+warning: variable does not need to 
+be mutable
+  --> backend\src\services\risk_scor
+ing.rs:33:13
+   |
+33 |         let mut profile = 
+match self.risk_repo.get_by_user_id(
+user_id).await? {
+   |             ----^^^^^^^
+   |             |
+   |             help: remove this 
+`mut`
+
+warning: unused variable: 
+`updated_profile`
+   --> backend\src\services\risk_sco
+ring.rs:259:13
+    |
+259 |         let updated_profile = 
+self.risk_repo.update_risk_profile(u
+ser_id, update).await?;
+    |             ^^^^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_updated_profile`
+
+warning: unused variable: 
+`batch_size`
+   --> backend\src\services\risk_sco
+ring.rs:271:50
+    |
+271 |     pub async fn 
+batch_update_risk_scores(&self, 
+batch_size: i64) -> Result<usize, 
+AppError> {
+    |                               
+                   ^^^^^^^^^^ help: 
+if this is intentional, prefix it 
+with an underscore: `_batch_size`
+
+warning: unused variable: `user_id`
+   --> backend\src\services\anomaly_
+detection.rs:152:9
+    |
+152 |         user_id: Uuid,
+    |         ^^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_user_id`
+
+warning: unused variable: `existing`
+  --> backend\src\services\device_fi
+ngerprinting.rs:26:21
+   |
+26 |         if let Some(existing) 
+= self.risk_repo.get_device_fingerpr
+int(&fingerprint_hash).await? {
+   |                     ^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_existing`
+
+warning: unused variable: `email`
+  --> backend\src\services\liveness_
+detection.rs:60:9
+   |
+60 |         email: &str,
+   |         ^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_email`
+
+warning: unused variable: `api_key`
+  --> backend\src\services\liveness_
+detection.rs:61:9
+   |
+61 |         api_key: &str,
+   |         ^^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_api_key`
+
+warning: unused variable: `email`
+  --> backend\src\services\liveness_
+detection.rs:86:9
+   |
+86 |         email: &str,
+   |         ^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_email`
+
+warning: unused variable: 
+`api_token`
+  --> backend\src\services\liveness_
+detection.rs:87:9
+   |
+87 |         api_token: &str,
+   |         ^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_api_token`
+
+warning: unused variable: 
+`api_secret`
+  --> backend\src\services\liveness_
+detection.rs:88:9
+   |
+88 |         api_secret: &str,
+   |         ^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_api_secret`
+
+warning: unused variable: 
+`session_id`
+   --> backend\src\services\liveness
+_detection.rs:139:9
+    |
+139 |         session_id: &str,
+    |         ^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_session_id`
+
+warning: unused variable: `result`
+   --> backend\src\services\liveness
+_detection.rs:140:9
+    |
+140 |         result: 
+&LivenessResult,
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_result`
+
+warning: unused variable: 
+`session_id`
+   --> backend\src\services\liveness
+_detection.rs:150:9
+    |
+150 |         session_id: &str,
+    |         ^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_session_id`
+
+warning: unused variable: `result`
+   --> backend\src\services\liveness
+_detection.rs:151:9
+    |
+151 |         result: 
+&LivenessResult,
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_result`
+
+warning: unused variable: `user`
+   --> backend\src\services\liveness
+_detection.rs:162:13
+    |
+162 |         let user = self.user_r
+epo.find_by_id(user_id).await?
+    |             ^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_user`
+
+warning: unused variable: `user`
+   --> backend\src\services\liveness
+_detection.rs:180:13
+    |
+180 |         let user = self.user_r
+epo.find_by_id(user_id).await?
+    |             ^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_user`
+
+warning: unused variable: `user_id`
+  --> backend\src\services\anti_phis
+hing.rs:17:39
+   |
+17 |     pub async fn 
+generate_code(&self, user_id: Uuid) 
+-> Result<String, AppError> {
+   |                                
+       ^^^^^^^ help: if this is 
+intentional, prefix it with an 
+underscore: `_user_id`
+
+warning: unused variable: `user`
+  --> backend\src\services\anti_phis
+hing.rs:42:13
+   |
+42 |         let user = self.user_re
+po.find_by_id(user_id).await?
+   |             ^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_user`
+
+warning: unused variable: `currency`
+   --> backend\src\services\withdraw
+al.rs:111:9
+    |
+111 |         currency: &str,
+    |         ^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_currency`
+
+warning: unused variable: `report`
+   --> backend\src\services\damage_r
+eporting.rs:136:13
+    |
+136 |         let report = self.get_
+damage_report(damage_report_id).awai
+t?;
+    |             ^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_report`
+
+warning: unused variable: `report`
+   --> backend\src\services\damage_r
+eporting.rs:436:9
+    |
+436 |         report: &DamageReport,
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_report`
+
+warning: unused variable: `asset`
+   --> backend\src\services\damage_r
+eporting.rs:437:9
+    |
+437 |         asset: 
+&crate::models::asset::Asset,
+    |         ^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_asset`
+
+warning: unused variable: 
+`allocation`
+   --> backend\src\services\damage_r
+eporting.rs:449:9
+    |
+449 |         allocation: 
+&DamageLiabilityAllocation,
+    |         ^^^^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_allocation`
+
+warning: unused variable: `report`
+   --> backend\src\services\liabilit
+y_scoring.rs:514:9
+    |
+514 |         report: &DamageReport,
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_report`
+
+warning: unused variable: `existing`
+   --> backend\src\services\deposit_
+payment.rs:149:21
+    |
+149 |         if let Some(existing) 
+= self.damage_repo.get_deposit_by_bo
+oking(booking_id).await? {
+    |                     ^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_existing`
+
+warning: unused variable: 
+`updated_deposit`
+   --> backend\src\services\deposit_
+payment.rs:215:13
+    |
+215 |         let updated_deposit = 
+self.damage_repo
+    |             ^^^^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_updated_deposit`
+
+warning: unused import: `Digest`
+    --> backend\src\services\payment
+.rs:1212:31
+     |
+1212 |         use 
+sha3::{Keccak256, Digest as 
+Keccak256Digest};
+     |                              
+ ^^^^^^
+
+warning: unused import: `Digest`
+    --> backend\src\services\payment
+.rs:1637:33
+     |
+1637 |         use 
+ripemd::{Ripemd160, Digest as 
+RipemdDigest};
+     |                              
+   ^^^^^^
+
+warning: unused variable: 
+`anomaly_service`
+  --> backend\src\middleware\transac
+tion_monitor.rs:74:13
+   |
+74 |         let anomaly_service = 
+self.anomaly_service.clone();
+   |             ^^^^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_anomaly_service`
+
+warning: unused variable: 
+`pair_name_clone`
+    --> backend\src\services\oracle.
+rs:1676:13
+     |
+1676 |         let pair_name_clone 
+= pair_name.to_string();
+     |             ^^^^^^^^^^^^^^^ 
+help: if this is intentional, 
+prefix it with an underscore: 
+`_pair_name_clone`
+
+warning: unused variable: `data`
+  --> 
+backend\src\services\market.rs:59:13
+   |
+59 |         let data = &data[8..];
+   |             ^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_data`
+
+warning: unused variable: `data`
+  --> 
+backend\src\services\market.rs:79:13
+   |
+79 |         let data = &data[8..];
+   |             ^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_data`
+
+warning: unused variable: `data`
+  --> 
+backend\src\services\market.rs:95:13
+   |
+95 |         let data = &data[8..];
+   |             ^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_data`
+
+For more information about this 
+error, try `rustc --explain E0107`.
+warning: `backend` (lib) generated 
+87 warnings
+error: could not compile `backend` 
+(lib) due to 7 previous errors; 87 
+warnings emitted
+warning: build failed, waiting for 
+other jobs to finish...
+error[E0061]: this function takes 2 
+arguments but 7 arguments were 
+supplied
+   --> backend\src\services\market.r
+s:729:13
+    |
+729 |             
+ComplianceService::new(
+    |             
+^^^^^^^^^^^^^^^^^^^^^^
+...
+732 |                 "https://api.s
+umsub.com".to_string(),
+    |                 --------------
+---------------------- unexpected 
+argument #3 of type 
+`std::string::String`
+733 |                 
+"test_key".to_string(),
+    |                 
+---------------------- unexpected 
+argument #4 of type 
+`std::string::String`
+734 |                 
+"test_secret".to_string(),
+    |                 
+------------------------- 
+unexpected argument #5 of type 
+`std::string::String`
+735 |                 "https://api.c
+hainalysis.com".to_string(),
+    |                 --------------
+--------------------------- 
+unexpected argument #6 of type 
+`std::string::String`
+736 |                 
+"test_chainalysis_key".to_string(),
+    |                 
+---------------------------------- 
+unexpected argument #7 of type 
+`std::string::String`
+    |
+note: associated function defined 
+here
+   --> backend\src\services\complian
+ce.rs:177:12
+    |
+177 |     pub fn new(
+    |            ^^^
+help: remove the extra arguments
+    |
+731 -                 
+user_repo.clone(),
+732 -                 "https://api.s
+umsub.com".to_string(),
+731 +                 
+user_repo.clone(),
+    |
+
+error[E0061]: this function takes 8 
+arguments but 6 arguments were 
+supplied
+   --> backend\src\services\market.r
+s:742:13
+    |
+742 |               
+PaymentService::new(
+    |  
+_____________^^^^^^^^^^^^^^^^^^^-
+743 | |                 crate::repos
+itories::PaymentRepository::new(pool
+.clone()),
+744 | |                 "https://api
+.devnet.solana.com".to_string(),
+    | |                 ------------
+------------------------------- 
+expected `&str`, found `String`
+745 | |                 "11111111111
+111111111111111111111".to_string(),
+    | |                 ------------
+---------------------------------- 
+expected `&str`, found `String`
+746 | |                 "https://eth
+-sepolia.g.alchemy.com/v2/test".to_s
+tring(),
+    | |                 ------------
+------------------------------------
+------- expected `&str`, found 
+`String`
+747 | |                 "https://bit
+coin-testnet.example.com".to_string(
+),
+    | |                 ------------
+------------------------------------
+- expected `&str`, found `String`
+748 | |                 crate::servi
+ces::oracle::OracleService::new("htt
+ps://api.devnet.solana.com")
+749 | |                     
+.unwrap(),
+750 | |             )
+    | |_____________- two arguments 
+of type `&str` and `&str` are 
+missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\payment.
+rs:73:12
+    |
+ 73 |     pub fn new(
+    |            ^^^
+ 74 |         payment_repo: 
+PaymentRepository,
+ 75 |         solana_rpc_url: &str,
+    |         --------------------
+ 76 |         solana_program_id: 
+&str,
+    |         
+-----------------------
+ 77 |         ethereum_rpc_url: 
+&str,
+    |         ----------------------
+ 78 |         bitcoin_rpc_url: &str,
+    |         ---------------------
+ 79 |         bitcoin_rpc_user: 
+&str,
+    |         ----------------------
+ 80 |         bitcoin_rpc_password: 
+&str,
+    |         
+--------------------------
+help: try removing the method call
+    |
+744 -                 "https://api.d
+evnet.solana.com".to_string(),
+744 +                 
+"https://api.devnet.solana.com",
+    |
+help: try removing the method call
+    |
+745 -                 "1111111111111
+1111111111111111111".to_string(),
+745 +                 
+"11111111111111111111111111111111",
+    |
+help: try removing the method call
+    |
+746 -                 "https://eth-s
+epolia.g.alchemy.com/v2/test".to_str
+ing(),
+746 +                 "https://eth-s
+epolia.g.alchemy.com/v2/test",
+    |
+help: try removing the method call
+    |
+747 -                 "https://bitco
+in-testnet.example.com".to_string(),
+747 +                 "https://bitco
+in-testnet.example.com",
+    |
+help: provide the arguments
+    |
+742 ~             PaymentService::ne
+w(crate::repositories::PaymentReposi
+tory::new(pool.clone()), /* &str 
+*/, /* &str */, /* &str */, /* &str 
+*/, /* &str */, /* &str */, crate::s
+ervices::oracle::OracleService::new(
+"https://api.devnet.solana.com")
+743 +                     .unwrap())
+    |
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+   --> 
+backend\src\models\payment.rs:285:9
+    |
+285 |         Payment {
+    |         ^^^^^^^ missing 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+  --> backend\src\services\payment_t
+oken_transfer_test.rs:18:9
+   |
+18 |         Payment {
+   |         ^^^^^^^ missing 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+  --> backend\src\services\payment_t
+oken_transfer_test.rs:46:9
+   |
+46 |         Payment {
+   |         ^^^^^^^ missing 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+error[E0599]: no method named 
+`to_i32` found for struct 
+`rust_decimal::Decimal` in the 
+current scope
+   --> backend\src\services\payment_
+token_transfer_test.rs:198:64
+    |
+198 |         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_i32()
+    |                               
+                                 
+^^^^^^
+    |
+   ::: C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\num-traits-0.2.19\src\cast.rs:42:
+8
+    |
+ 42 |     fn to_i32(&self) -> 
+Option<i32> {
+    |        ------ the method is 
+available for 
+`rust_decimal::Decimal` here
+    |
+    = help: items from traits can 
+only be used if the trait is in 
+scope
+help: trait `ToPrimitive` which 
+provides `to_i32` is implemented 
+but not in scope; perhaps you want 
+to import it
+    |
+  8 +     use 
+rust_decimal::prelude::ToPrimitive;
+    |
+help: there is a method `to_f32` 
+with a similar name
+    |
+198 -         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_i32()
+198 +         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_f32()
+    |
+
+error[E0599]: no method named 
+`to_i32` found for struct 
+`rust_decimal::Decimal` in the 
+current scope
+   --> backend\src\services\payment_
+token_transfer_test.rs:209:64
+    |
+209 |         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_i32()
+    |                               
+                                 
+^^^^^^
+    |
+   ::: C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\num-traits-0.2.19\src\cast.rs:42:
+8
+    |
+ 42 |     fn to_i32(&self) -> 
+Option<i32> {
+    |        ------ the method is 
+available for 
+`rust_decimal::Decimal` here
+    |
+    = help: items from traits can 
+only be used if the trait is in 
+scope
+help: trait `ToPrimitive` which 
+provides `to_i32` is implemented 
+but not in scope; perhaps you want 
+to import it
+    |
+  8 +     use 
+rust_decimal::prelude::ToPrimitive;
+    |
+help: there is a method `to_f32` 
+with a similar name
+    |
+209 -         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_i32()
+209 +         let fraction_count = 
+(usd_value / 
+Decimal::from(1000)).to_f32()
+    |
+
+error[E0061]: this function takes 4 
+arguments but 1 argument was 
+supplied
+    --> backend\src\services\governa
+nce.rs:1225:36
+     |
+1225 |         let 
+notification_service = 
+NotificationService::new(pool);
+     |                              
+      
+^^^^^^^^^^^^^^^^^^^^^^^^------ 
+three arguments of type `repositorie
+s::user::UserRepository`, 
+`std::string::String`, and 
+`std::string::String` are missing
+     |
+note: expected 
+`NotificationRepository`, found 
+`Pool<Postgres>`
+    --> backend\src\services\governa
+nce.rs:1225:61
+     |
+1225 |         let 
+notification_service = 
+NotificationService::new(pool);
+     |                              
+                               ^^^^
+     = note: expected struct 
+`NotificationRepository`
+                found struct 
+`Pool<Postgres>`
+note: associated function defined 
+here
+    --> backend\src\services\notific
+ation.rs:30:12
+     |
+  30 |     pub fn new(
+     |            ^^^
+  31 |         notification_repo: 
+NotificationRepository,
+     |         ---------------------
+--------------------
+  32 |         user_repo: 
+UserRepository,
+     |         
+-------------------------
+  33 |         solana_rpc_url: 
+String,
+     |         
+----------------------
+  34 |         
+ownership_program_id: String,
+     |         
+----------------------------
+help: try wrapping the expression 
+in `repositories::notification::Noti
+ficationRepository` (its field is 
+private, but it's local to this 
+crate and its privacy can be 
+changed)
+     |
+1225 |         let 
+notification_service = NotificationS
+ervice::new(repositories::notificati
+on::NotificationRepository { pool: 
+pool });
+     |                              
+                               +++++
+++++++++++++++++++++++++++++++++++++
++++++++++++++++++      +
+help: provide the arguments
+     |
+1225 -         let 
+notification_service = 
+NotificationService::new(pool);
+1225 +         let 
+notification_service = 
+NotificationService::new(/* 
+NotificationRepository */, /* 
+repositories::user::UserRepository 
+*/, /* std::string::String */, /* 
+std::string::String */);
+     |
+
+error[E0308]: mismatched types
+    --> backend\src\services\governa
+nce.rs:1231:44
+     |
+1231 |             
+notification_service: 
+Arc::new(notification_service),
+     |                              
+     -------- ^^^^^^^^^^^^^^^^^^^^ 
+expected `NotificationService`, 
+found `Result<NotificationService, 
+AppError>`
+     |                              
+     |
+     |                              
+     arguments to this function are 
+incorrect
+     |
+     = note: expected struct `servic
+es::notification::NotificationServic
+e`
+                  found enum `Result
+<services::notification::Notificatio
+nService, error::AppError>`
+note: associated function defined 
+here
+    --> /rustc/1159e78c4747b02ef996e
+55082b704c09b970588\library\alloc\sr
+c\sync.rs:406:12
+help: consider using 
+`Result::expect` to unwrap the `Resu
+lt<services::notification::Notificat
+ionService, error::AppError>` 
+value, panicking if the value is a 
+`Result::Err`
+     |
+1231 |             
+notification_service: Arc::new(notif
+ication_service.expect("REASON")),
+     |                              
+                                  
++++++++++++++++++
+
+error[E0061]: this function takes 2 
+arguments but 7 arguments were 
+supplied
+   --> backend\src\services\market.r
+s:855:17
+    |
+855 |                 
+ComplianceService::new(
+    |                 
+^^^^^^^^^^^^^^^^^^^^^^
+...
+860 |                     "https://a
+pi.sumsub.com".to_string(),
+    |                     ----------
+-------------------------- 
+unexpected argument #3 of type 
+`std::string::String`
+861 |                     
+"test_key".to_string(),
+    |                     
+---------------------- unexpected 
+argument #4 of type 
+`std::string::String`
+862 |                     
+"test_secret".to_string(),
+    |                     
+------------------------- 
+unexpected argument #5 of type 
+`std::string::String`
+863 |                     "https://a
+pi.chainalysis.com".to_string(),
+    |                     ----------
+------------------------------- 
+unexpected argument #6 of type 
+`std::string::String`
+864 |                     
+"test_chainalysis_key".to_string(),
+    |                     
+---------------------------------- 
+unexpected argument #7 of type 
+`std::string::String`
+    |
+note: associated function defined 
+here
+   --> backend\src\services\complian
+ce.rs:177:12
+    |
+177 |     pub fn new(
+    |            ^^^
+help: remove the extra arguments
+    |
+859 -                     UserReposi
+tory::new(sqlx::PgPool::connect("").
+await.unwrap()),
+860 -                     "https://a
+pi.sumsub.com".to_string(),
+859 +                     UserReposi
+tory::new(sqlx::PgPool::connect("").
+await.unwrap()),
+    |
+
+error[E0061]: this function takes 8 
+arguments but 6 arguments were 
+supplied
+   --> backend\src\services\market.r
+s:869:17
+    |
+869 |                   
+PaymentService::new(
+    |  _________________^^^^^^^^^^^^
+^^^^^^^-
+870 | |                     crate::r
+epositories::PaymentRepository::new(
+871 | |                         sqlx
+::PgPool::connect("").await.unwrap()
+872 | |                     ),
+873 | |                     "https:/
+/api.devnet.solana.com".to_string(),
+    | |                     --------
+----------------------------------- 
+expected `&str`, found `String`
+874 | |                     "1111111
+1111111111111111111111111".to_string
+(),
+    | |                     --------
+------------------------------------
+-- expected `&str`, found `String`
+875 | |                     "https:/
+/eth-sepolia.g.alchemy.com/v2/test".
+to_string(),
+    | |                     --------
+------------------------------------
+----------- expected `&str`, found 
+`String`
+876 | |                     "https:/
+/bitcoin-testnet.example.com".to_str
+ing(),
+    | |                     --------
+------------------------------------
+----- expected `&str`, found 
+`String`
+877 | |                     crate::s
+ervices::oracle::OracleService::new(
+"https://api.devnet.solana.com")
+878 | |                         
+.unwrap(),
+879 | |                 )
+    | |_________________- two 
+arguments of type `&str` and `&str` 
+are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\payment.
+rs:73:12
+    |
+ 73 |     pub fn new(
+    |            ^^^
+ 74 |         payment_repo: 
+PaymentRepository,
+ 75 |         solana_rpc_url: &str,
+    |         --------------------
+ 76 |         solana_program_id: 
+&str,
+    |         
+-----------------------
+ 77 |         ethereum_rpc_url: 
+&str,
+    |         ----------------------
+ 78 |         bitcoin_rpc_url: &str,
+    |         ---------------------
+ 79 |         bitcoin_rpc_user: 
+&str,
+    |         ----------------------
+ 80 |         bitcoin_rpc_password: 
+&str,
+    |         
+--------------------------
+help: try removing the method call
+    |
+873 -                     "https://a
+pi.devnet.solana.com".to_string(),
+873 +                     
+"https://api.devnet.solana.com",
+    |
+help: try removing the method call
+    |
+874 -                     "111111111
+11111111111111111111111".to_string()
+,
+874 +                     
+"11111111111111111111111111111111",
+    |
+help: try removing the method call
+    |
+875 -                     "https://e
+th-sepolia.g.alchemy.com/v2/test".to
+_string(),
+875 +                     "https://e
+th-sepolia.g.alchemy.com/v2/test",
+    |
+help: try removing the method call
+    |
+876 -                     "https://b
+itcoin-testnet.example.com".to_strin
+g(),
+876 +                     "https://b
+itcoin-testnet.example.com",
+    |
+help: provide the arguments
+    |
+869 ~                 PaymentService
+::new(crate::repositories::PaymentRe
+pository::new(
+870 +                         sqlx::
+PgPool::connect("").await.unwrap()
+871 +                     ), /* 
+&str */, /* &str */, /* &str */, /* 
+&str */, /* &str */, /* &str */, cra
+te::services::oracle::OracleService:
+:new("https://api.devnet.solana.com"
+)
+872 +                         
+.unwrap())
+    |
+
+error[E0063]: missing fields 
+`listing_fee_amount`, 
+`listing_fee_paid`, 
+`listing_fee_paid_at` and 2 other 
+fields in initializer of 
+`models::asset::Asset`
+   --> backend\src\services\revenue.
+rs:804:9
+    |
+804 |         Asset {
+    |         ^^^^^ missing 
+`listing_fee_amount`, 
+`listing_fee_paid`, 
+`listing_fee_paid_at` and 2 other 
+fields
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anomaly_
+detection.rs:335:24
+    |
+335 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+335 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+335 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anomaly_
+detection.rs:336:27
+    |
+336 |             payment_repo: 
+PaymentRepository::new(/* mock pool 
+*/),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\paym
+ent.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+336 -             payment_repo: 
+PaymentRepository::new(/* mock pool 
+*/),
+336 +             payment_repo: 
+PaymentRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anomaly_
+detection.rs:348:24
+    |
+348 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+348 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+348 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anomaly_
+detection.rs:349:27
+    |
+349 |             payment_repo: 
+PaymentRepository::new(/* mock pool 
+*/),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\paym
+ent.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+349 -             payment_repo: 
+PaymentRepository::new(/* mock pool 
+*/),
+349 +             payment_repo: 
+PaymentRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\device_f
+ingerprinting.rs:264:24
+    |
+264 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+264 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+264 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\device_f
+ingerprinting.rs:276:24
+    |
+276 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+276 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+276 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\device_f
+ingerprinting.rs:299:24
+    |
+299 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+299 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+299 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anti_phi
+shing.rs:122:24
+    |
+122 |             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+    |                        ^^^^^^^
+^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\user
+.rs:15:12
+    |
+ 15 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+122 -             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+122 +             user_repo: 
+UserRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anti_phi
+shing.rs:134:24
+    |
+134 |             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+    |                        ^^^^^^^
+^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\user
+.rs:15:12
+    |
+ 15 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+134 -             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+134 +             user_repo: 
+UserRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anti_phi
+shing.rs:148:24
+    |
+148 |             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+    |                        ^^^^^^^
+^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\user
+.rs:15:12
+    |
+ 15 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+148 -             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+148 +             user_repo: 
+UserRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anti_phi
+shing.rs:159:24
+    |
+159 |             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+    |                        ^^^^^^^
+^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\user
+.rs:15:12
+    |
+ 15 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+159 -             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+159 +             user_repo: 
+UserRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\anti_phi
+shing.rs:171:24
+    |
+171 |             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+    |                        ^^^^^^^
+^^^^^^^^^^^^----------------- 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\user
+.rs:15:12
+    |
+ 15 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+171 -             user_repo: 
+UserRepository::new(/* mock pool 
+*/),
+171 +             user_repo: 
+UserRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\withdraw
+al.rs:326:24
+    |
+326 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+326 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+326 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 3 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\withdraw
+al.rs:327:27
+    |
+327 |             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+- three arguments of type `repositor
+ies::risk_profile::RiskProfileReposi
+tory`, `repositories::user::UserRepo
+sitory`, and `repositories::payment:
+:PaymentRepository` are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\risk_sco
+ring.rs:18:12
+    |
+ 18 |     pub fn new(
+    |            ^^^
+ 19 |         risk_repo: 
+RiskProfileRepository,
+    |         
+--------------------------------
+ 20 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 21 |         payment_repo: 
+PaymentRepository,
+    |         
+-------------------------------
+help: provide the arguments
+    |
+327 -             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+327 +             risk_scoring: 
+RiskScoringService::new(/* repositor
+ies::risk_profile::RiskProfileReposi
+tory */, /* 
+repositories::user::UserRepository 
+*/, /* repositories::payment::Paymen
+tRepository */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:277:24
+    |
+277 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+277 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+277 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 3 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:278:27
+    |
+278 |             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+- three arguments of type `repositor
+ies::risk_profile::RiskProfileReposi
+tory`, `repositories::user::UserRepo
+sitory`, and `repositories::payment:
+:PaymentRepository` are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\risk_sco
+ring.rs:18:12
+    |
+ 18 |     pub fn new(
+    |            ^^^
+ 19 |         risk_repo: 
+RiskProfileRepository,
+    |         
+--------------------------------
+ 20 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 21 |         payment_repo: 
+PaymentRepository,
+    |         
+-------------------------------
+help: provide the arguments
+    |
+278 -             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+278 +             risk_scoring: 
+RiskScoringService::new(/* repositor
+ies::risk_profile::RiskProfileReposi
+tory */, /* 
+repositories::user::UserRepository 
+*/, /* repositories::payment::Paymen
+tRepository */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:294:24
+    |
+294 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+294 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+294 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 3 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:295:27
+    |
+295 |             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+- three arguments of type `repositor
+ies::risk_profile::RiskProfileReposi
+tory`, `repositories::user::UserRepo
+sitory`, and `repositories::payment:
+:PaymentRepository` are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\risk_sco
+ring.rs:18:12
+    |
+ 18 |     pub fn new(
+    |            ^^^
+ 19 |         risk_repo: 
+RiskProfileRepository,
+    |         
+--------------------------------
+ 20 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 21 |         payment_repo: 
+PaymentRepository,
+    |         
+-------------------------------
+help: provide the arguments
+    |
+295 -             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+295 +             risk_scoring: 
+RiskScoringService::new(/* repositor
+ies::risk_profile::RiskProfileReposi
+tory */, /* 
+repositories::user::UserRepository 
+*/, /* repositories::payment::Paymen
+tRepository */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:311:24
+    |
+311 |             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+    |                        ^^^^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+ argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\risk
+_profile.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+311 -             risk_repo: 
+RiskProfileRepository::new(/* mock 
+pool */),
+311 +             risk_repo: 
+RiskProfileRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 3 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\wallet_w
+hitelisting.rs:312:27
+    |
+312 |             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+    |                           ^^^^
+^^^^^^^^^^^^^^^^^^^-----------------
+- three arguments of type `repositor
+ies::risk_profile::RiskProfileReposi
+tory`, `repositories::user::UserRepo
+sitory`, and `repositories::payment:
+:PaymentRepository` are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\risk_sco
+ring.rs:18:12
+    |
+ 18 |     pub fn new(
+    |            ^^^
+ 19 |         risk_repo: 
+RiskProfileRepository,
+    |         
+--------------------------------
+ 20 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 21 |         payment_repo: 
+PaymentRepository,
+    |         
+-------------------------------
+help: provide the arguments
+    |
+312 -             risk_scoring: 
+RiskScoringService::new(/* mock 
+repos */),
+312 +             risk_scoring: 
+RiskScoringService::new(/* repositor
+ies::risk_profile::RiskProfileReposi
+tory */, /* 
+repositories::user::UserRepository 
+*/, /* repositories::payment::Paymen
+tRepository */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\damage_r
+eporting.rs:565:26
+    |
+565 |             damage_repo: 
+DamageRepository::new(/* mock */),
+    |                          
+^^^^^^^^^^^^^^^^^^^^^------------ 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\dama
+ge.rs:13:12
+    |
+ 13 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+565 -             damage_repo: 
+DamageRepository::new(/* mock */),
+565 +             damage_repo: 
+DamageRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\damage_r
+eporting.rs:566:27
+    |
+566 |             booking_repo: 
+BookingRepository::new(/* mock */),
+    |                           
+^^^^^^^^^^^^^^^^^^^^^^------------ 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\book
+ing.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+566 -             booking_repo: 
+BookingRepository::new(/* mock */),
+566 +             booking_repo: 
+BookingRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\damage_r
+eporting.rs:567:25
+    |
+567 |             asset_repo: 
+AssetRepository::new(/* mock */),
+    |                         
+^^^^^^^^^^^^^^^^^^^^------------ 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\asse
+t.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+567 -             asset_repo: 
+AssetRepository::new(/* mock */),
+567 +             asset_repo: 
+AssetRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 4 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\damage_r
+eporting.rs:568:35
+    |
+568 |             
+notification_service: 
+NotificationService::new(/* mock 
+*/),
+    |                               
+    ^^^^^^^^^^^^^^^^^^^^^^^^--------
+---- multiple arguments are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\notifica
+tion.rs:30:12
+    |
+ 30 |     pub fn new(
+    |            ^^^
+ 31 |         notification_repo: 
+NotificationRepository,
+    |         ----------------------
+-------------------
+ 32 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 33 |         solana_rpc_url: 
+String,
+    |         ----------------------
+ 34 |         ownership_program_id: 
+String,
+    |         
+----------------------------
+help: provide the arguments
+    |
+568 -             
+notification_service: 
+NotificationService::new(/* mock 
+*/),
+568 +             
+notification_service: 
+NotificationService::new(/* 
+NotificationRepository */, /* 
+repositories::user::UserRepository 
+*/, /* std::string::String */, /* 
+std::string::String */),
+    |
+
+error[E0308]: mismatched types
+   --> backend\src\services\damage_r
+eporting.rs:568:35
+    |
+568 |             
+notification_service: 
+NotificationService::new(/* mock 
+*/),
+    |                               
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^ expected 
+`NotificationService`, found 
+`Result<NotificationService, 
+AppError>`
+    |
+    = note: expected struct `service
+s::notification::NotificationService
+`
+                 found enum `Result<
+services::notification::Notification
+Service, error::AppError>`
+help: consider using 
+`Result::expect` to unwrap the `Resu
+lt<services::notification::Notificat
+ionService, error::AppError>` 
+value, panicking if the value is a 
+`Result::Err`
+    |
+568 |             
+notification_service: 
+NotificationService::new(/* mock 
+*/).expect("REASON"),
+    |                               
+                                    
+    +++++++++++++++++
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\deposit_
+calculation.rs:174:25
+    |
+174 |             asset_repo: 
+AssetRepository::new(/* mock */),
+    |                         
+^^^^^^^^^^^^^^^^^^^^------------ 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\asse
+t.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+174 -             asset_repo: 
+AssetRepository::new(/* mock */),
+174 +             asset_repo: 
+AssetRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 1 
+argument but 0 arguments were 
+supplied
+   --> backend\src\services\deposit_
+calculation.rs:175:27
+    |
+175 |             booking_repo: 
+BookingRepository::new(/* mock */),
+    |                           
+^^^^^^^^^^^^^^^^^^^^^^------------ 
+argument #1 of type 
+`Pool<Postgres>` is missing
+    |
+note: associated function defined 
+here
+   --> backend\src\repositories\book
+ing.rs:16:12
+    |
+ 16 |     pub fn new(pool: PgPool) 
+-> Self {
+    |            ^^^ ------------
+help: provide the argument
+    |
+175 -             booking_repo: 
+BookingRepository::new(/* mock */),
+175 +             booking_repo: 
+BookingRepository::new(/* 
+Pool<Postgres> */),
+    |
+
+error[E0061]: this function takes 3 
+arguments but 0 arguments were 
+supplied
+   --> backend\src\services\deposit_
+calculation.rs:176:35
+    |
+176 |             
+risk_scoring_service: 
+RiskScoringService::new(/* mock */),
+    |                               
+    
+^^^^^^^^^^^^^^^^^^^^^^^------------ 
+three arguments of type `repositorie
+s::risk_profile::RiskProfileReposito
+ry`, `repositories::user::UserReposi
+tory`, and `repositories::payment::P
+aymentRepository` are missing
+    |
+note: associated function defined 
+here
+   --> backend\src\services\risk_sco
+ring.rs:18:12
+    |
+ 18 |     pub fn new(
+    |            ^^^
+ 19 |         risk_repo: 
+RiskProfileRepository,
+    |         
+--------------------------------
+ 20 |         user_repo: 
+UserRepository,
+    |         
+-------------------------
+ 21 |         payment_repo: 
+PaymentRepository,
+    |         
+-------------------------------
+help: provide the arguments
+    |
+176 -             
+risk_scoring_service: 
+RiskScoringService::new(/* mock */),
+176 +             
+risk_scoring_service: 
+RiskScoringService::new(/* repositor
+ies::risk_profile::RiskProfileReposi
+tory */, /* 
+repositories::user::UserRepository 
+*/, /* repositories::payment::Paymen
+tRepository */),
+    |
+
+error[E0277]: the trait bound `[u8; 
+9]: AsRef<[u8; 16]>` is not 
+satisfied
+   --> backend\src\services\payment_
+test.rs:104:26
+    |
+104 |             
+b"payment-1".as_ref(),
+    |                          
+^^^^^^ the trait `AsRef<[u8; 16]>` 
+is not implemented for `[u8; 9]`
+    |
+    = help: the trait `AsRef<[u8; 
+16]>` is not implemented for `[u8; 
+9]`
+            but trait `AsRef<bitcoin
+core_rpc::bitcoin::script::PushBytes
+>` is implemented for it
+    = help: for that trait 
+implementation, expected `bitcoincor
+e_rpc::bitcoin::script::PushBytes`, 
+found `[u8; 16]`
+
+error[E0277]: the trait bound `[u8; 
+7]: AsRef<[u8; 16]>` is not 
+satisfied
+   --> backend\src\services\payment_
+test.rs:103:24
+    |
+103 |             
+b"payment".as_ref(),
+    |                        ^^^^^^ 
+the trait `AsRef<[u8; 16]>` is not 
+implemented for `[u8; 7]`
+    |
+    = help: the trait `AsRef<[u8; 
+16]>` is not implemented for `[u8; 
+7]`
+            but trait `AsRef<bitcoin
+core_rpc::bitcoin::script::PushBytes
+>` is implemented for it
+    = help: for that trait 
+implementation, expected `bitcoincor
+e_rpc::bitcoin::script::PushBytes`, 
+found `[u8; 16]`
+
+error[E0277]: the trait bound `[u8; 
+9]: AsRef<[u8; 16]>` is not 
+satisfied
+   --> backend\src\services\payment_
+test.rs:111:26
+    |
+111 |             
+b"payment-2".as_ref(),
+    |                          
+^^^^^^ the trait `AsRef<[u8; 16]>` 
+is not implemented for `[u8; 9]`
+    |
+    = help: the trait `AsRef<[u8; 
+16]>` is not implemented for `[u8; 
+9]`
+            but trait `AsRef<bitcoin
+core_rpc::bitcoin::script::PushBytes
+>` is implemented for it
+    = help: for that trait 
+implementation, expected `bitcoincor
+e_rpc::bitcoin::script::PushBytes`, 
+found `[u8; 16]`
+
+error[E0277]: the trait bound `[u8; 
+7]: AsRef<[u8; 16]>` is not 
+satisfied
+   --> backend\src\services\payment_
+test.rs:110:24
+    |
+110 |             
+b"payment".as_ref(),
+    |                        ^^^^^^ 
+the trait `AsRef<[u8; 16]>` is not 
+implemented for `[u8; 7]`
+    |
+    = help: the trait `AsRef<[u8; 
+16]>` is not implemented for `[u8; 
+7]`
+            but trait `AsRef<bitcoin
+core_rpc::bitcoin::script::PushBytes
+>` is implemented for it
+    = help: for that trait 
+implementation, expected `bitcoincor
+e_rpc::bitcoin::script::PushBytes`, 
+found `[u8; 16]`
+
+error[E0308]: mismatched types
+   --> backend\src\services\payment_
+test.rs:116:54
+    |
+116 |         let (pda1, _) = Pubkey
+::find_program_address(&seeds1, 
+&program_id);
+    |                         
+---------------------------- 
+^^^^^^^ expected `&[&[u8]]`, found 
+`&[&[u8; 16]; 4]`
+    |                         |
+    |                         
+arguments to this function are 
+incorrect
+    |
+    = note: expected reference 
+`&[&[u8]]`
+               found reference 
+`&[&[u8; 16]; 4]`
+note: associated function defined 
+here
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\solana-program-1.18.26\src\pubkey
+.rs:480:12
+    |
+480 |     pub fn 
+find_program_address(seeds: 
+&[&[u8]], program_id: &Pubkey) -> 
+(Pubkey, u8) {
+    |            
+^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> backend\src\services\payment_
+test.rs:117:54
+    |
+117 |         let (pda2, _) = Pubkey
+::find_program_address(&seeds2, 
+&program_id);
+    |                         
+---------------------------- 
+^^^^^^^ expected `&[&[u8]]`, found 
+`&[&[u8; 16]; 4]`
+    |                         |
+    |                         
+arguments to this function are 
+incorrect
+    |
+    = note: expected reference 
+`&[&[u8]]`
+               found reference 
+`&[&[u8; 16]; 4]`
+note: associated function defined 
+here
+   --> C:\Users\admin\.cargo\registr
+y\src\index.crates.io-1949cf8c6b5b55
+7f\solana-program-1.18.26\src\pubkey
+.rs:480:12
+    |
+480 |     pub fn 
+find_program_address(seeds: 
+&[&[u8]], program_id: &Pubkey) -> 
+(Pubkey, u8) {
+    |            
+^^^^^^^^^^^^^^^^^^^^
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+   --> backend\src\services\payment_
+test.rs:984:23
+    |
+984 |         let payment = Payment 
+{
+    |                       ^^^^^^^ 
+missing `fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+    --> backend\src\services\payment
+_test.rs:1021:23
+     |
+1021 |         let payment = 
+Payment {
+     |                       
+^^^^^^^ missing `fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+error[E0063]: missing fields 
+`fraction_count`, 
+`fractions_locked` and 
+`lock_released_at` in initializer 
+of `models::payment::Payment`
+    --> backend\src\services\payment
+_test.rs:1059:23
+     |
+1059 |         let payment = 
+Payment {
+     |                       
+^^^^^^^ missing `fraction_count`, 
+`fractions_locked` and 
+`lock_released_at`
+
+warning: unused variable: `payment`
+  --> backend\src\services\payment_t
+oken_transfer_test.rs:75:13
+   |
+75 |         let payment = 
+create_confirmed_payment();
+   |             ^^^^^^^ help: if 
+this is intentional, prefix it with 
+an underscore: `_payment`
+
+warning: unused variable: `oracle`
+   --> backend\src\services\oracle_t
+est.rs:965:9
+    |
+965 |     let oracle = OracleService
+::new("https://api.devnet.solana.com
+").unwrap();
+    |         ^^^^^^ help: if this 
+is intentional, prefix it with an 
+underscore: `_oracle`
+
+Some errors have detailed 
+explanations: E0061, E0063, E0107, 
+E0277, E0308, E0412, E0422, E0599, 
+E0728.
+For more information about an 
+error, try `rustc --explain E0061`.
+warning: `backend` (lib test) 
+generated 122 warnings (85 
+duplicates)
+error: could not compile `backend` 
+(lib test) due to 72 previous 
+errors; 122 warnings emitted

@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: co-ownership-postgres
+    environment:
+      POSTGRES_DB: co_ownership_marketplace
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: co-ownership-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # RabbitMQ Message Queue
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: co-ownership-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbitmq
+      RABBITMQ_DEFAULT_PASS: rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Solana Test Validator (for local development)
+  solana-test-validator:
+    image: solanalabs/solana:v1.17.0
+    container_name: co-ownership-solana
+    command: solana-test-validator --reset --quiet
+    ports:
+      - "8899:8899"   # RPC
+      - "8900:8900"   # WebSocket
+    healthcheck:
+      test: ["CMD", "solana", "cluster-version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend Service (will be built from local Dockerfile)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: co-ownership-backend
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/co_ownership_marketplace
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://rabbitmq:rabbitmq@rabbitmq:5672
+      SOLANA_RPC_URL: http://solana-test-validator:8899
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8080
+      RUST_LOG: info
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app/backend
+      - cargo_cache:/usr/local/cargo/registry
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  cargo_cache:
+
+networks:
+  default:
+    name: co-ownership-network

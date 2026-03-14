@@ -1,0 +1,284 @@
+# IPFS Pinning Configuration
+
+pinning:
+  # Primary pinning service
+  primary:
+    provider: pinata
+    api_key: ${PINATA_API_KEY}
+    api_secret: ${PINATA_API_SECRET}
+    endpoint: https://api.pinata.cloud
+    
+    # Pinning options
+    options:
+      pin_metadata:
+        name_prefix: "co-ownership-"
+        keyvalues:
+          environment: production
+          service: co-ownership-marketplace
+      
+      # Pin to specific regions
+      regions:
+        - FRA1  # Frankfurt
+        - NYC1  # New York
+        - SFO1  # San Francisco
+  
+  # Secondary pinning service (redundancy)
+  secondary:
+    provider: filebase
+    api_key: ${FILEBASE_API_KEY}
+    api_secret: ${FILEBASE_API_SECRET}
+    endpoint: https://api.filebase.io
+    bucket: co-ownership-documents
+  
+  # Tertiary pinning service (additional redundancy)
+  tertiary:
+    provider: web3storage
+    api_token: ${WEB3_STORAGE_TOKEN}
+    endpoint: https://api.web3.storage
+  
+  # Local IPFS node (optional)
+  local:
+    enabled: true
+    api_url: http://localhost:5001
+    gateway_url: http://localhost:8080
+    
+    # Garbage collection settings
+    gc:
+      enabled: true
+      schedule: "0 2 * * 0"  # Weekly on Sunday at 2 AM
+      min_free_space: 10GB
+
+# Document types to pin
+document_types:
+  - asset_documents
+  - verification_reports
+  - legal_documents
+  - kyc_documents
+  - compliance_records
+  - audit_reports
+
+# Pinning policies
+policies:
+  # Asset documents
+  asset_documents:
+    redundancy: 3  # Pin to 3 services
+    priority: high
+    retention: permanent
+    verification_interval: 24h
+  
+  # Verification reports
+  verification_reports:
+    redundancy: 3
+    priority: high
+    retention: permanent
+    verification_interval: 24h
+  
+  # Legal documents
+  legal_documents:
+    redundancy: 3
+    priority: critical
+    retention: permanent
+    verification_interval: 12h
+  
+  # KYC documents
+  kyc_documents:
+    redundancy: 2
+    priority: high
+    retention: 7_years
+    verification_interval: 24h
+    encryption: required
+  
+  # Compliance records
+  compliance_records:
+    redundancy: 3
+    priority: high
+    retention: 10_years
+    verification_interval: 24h
+  
+  # Audit reports
+  audit_reports:
+    redundancy: 3
+    priority: critical
+    retention: permanent
+    verification_interval: 12h
+
+# Monitoring
+monitoring:
+  # Pin status checks
+  verification:
+    enabled: true
+    schedule: "0 */6 * * *"  # Every 6 hours
+    
+    checks:
+      - pin_status
+      - content_availability
+      - gateway_accessibility
+      - replication_count
+  
+  # Metrics
+  metrics:
+    cloudwatch:
+      enabled: true
+      namespace: CoOwnership/IPFS
+      metrics:
+        - total_pins
+        - failed_pins
+        - pin_duration
+        - storage_used
+        - gateway_response_time
+    
+    datadog:
+      enabled: true
+      tags:
+        - env:production
+        - service:ipfs-pinning
+  
+  # Alerts
+  alerts:
+    - name: pin_failed
+      condition: failed_pins > 0
+      severity: critical
+      notification: pagerduty
+    
+    - name: pin_verification_failed
+      condition: pin_status != "pinned"
+      severity: warning
+      notification: slack
+    
+    - name: low_redundancy
+      condition: replication_count < 2
+      severity: warning
+      notification: slack
+    
+    - name: gateway_slow
+      condition: gateway_response_time > 5000
+      severity: warning
+      notification: slack
+
+# Backup and recovery
+backup:
+  # Metadata backup
+  metadata:
+    enabled: true
+    schedule: "0 3 * * *"  # Daily at 3 AM
+    storage:
+      type: s3
+      bucket: co-ownership-backups
+      path: ipfs/metadata
+      region: us-east-1
+  
+  # Pin list backup
+  pin_list:
+    enabled: true
+    schedule: "0 4 * * *"  # Daily at 4 AM
+    storage:
+      type: s3
+      bucket: co-ownership-backups
+      path: ipfs/pin-lists
+      region: us-east-1
+  
+  # Content backup (for critical documents)
+  content:
+    enabled: true
+    schedule: "0 5 * * 0"  # Weekly on Sunday at 5 AM
+    storage:
+      type: s3
+      bucket: co-ownership-backups
+      path: ipfs/content
+      region: us-east-1
+    
+    # Only backup critical document types
+    include_types:
+      - legal_documents
+      - verification_reports
+      - audit_reports
+
+# Recovery procedures
+recovery:
+  # Automatic re-pinning
+  auto_repin:
+    enabled: true
+    trigger: pin_verification_failed
+    max_retries: 3
+    retry_interval: 1h
+  
+  # Restore from backup
+  restore:
+    source: s3
+    bucket: co-ownership-backups
+    path: ipfs/content
+    
+    # Restore priority
+    priority_order:
+      - legal_documents
+      - verification_reports
+      - audit_reports
+      - asset_documents
+      - compliance_records
+      - kyc_documents
+
+# Cost optimization
+cost_optimization:
+  # Deduplication
+  deduplication:
+    enabled: true
+    check_before_pin: true
+  
+  # Compression
+  compression:
+    enabled: false  # IPFS handles content-addressing
+  
+  # Tiered storage
+  tiered_storage:
+    enabled: true
+    
+    tiers:
+      - name: hot
+        providers: [pinata, filebase]
+        criteria: accessed_within_30_days
+      
+      - name: warm
+        providers: [filebase]
+        criteria: accessed_within_1_year
+      
+      - name: cold
+        providers: [web3storage]
+        criteria: accessed_over_1_year_ago
+
+# Security
+security:
+  # Encryption
+  encryption:
+    enabled: true
+    algorithm: AES-256-GCM
+    key_management: aws_kms
+    
+    # Encrypt before pinning
+    encrypt_types:
+      - kyc_documents
+      - compliance_records
+  
+  # Access control
+  access_control:
+    enabled: true
+    
+    # Gateway access restrictions
+    gateway:
+      require_authentication: true
+      allowed_origins:
+        - https://app.co-ownership-marketplace.com
+        - https://api.co-ownership-marketplace.com
+  
+  # Audit logging
+  audit_logging:
+    enabled: true
+    log_events:
+      - pin_created
+      - pin_removed
+      - content_accessed
+      - verification_failed
+    
+    storage:
+      type: cloudwatch
+      log_group: /ipfs/audit
+      retention_days: 365

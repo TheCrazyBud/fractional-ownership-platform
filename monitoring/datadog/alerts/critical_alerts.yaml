@@ -1,0 +1,172 @@
+# Critical Alerts - Require immediate attention (PagerDuty)
+
+alerts:
+  - name: "High Error Rate"
+    type: "metric alert"
+    query: "sum(last_5m):sum:http.errors{service:co-ownership-backend,status_code:5*}.as_count() > 50"
+    message: |
+      {{#is_alert}}
+      CRITICAL: High error rate detected on {{service.name}}
+      
+      Error count: {{value}}
+      Threshold: 50 errors in 5 minutes
+      
+      Check logs: https://app.datadoghq.com/logs?query=service:{{service.name}}%20status:error
+      
+      @pagerduty-critical
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Error rate has returned to normal on {{service.name}}
+      @pagerduty-critical
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:backend"
+    priority: 1
+    
+  - name: "Service Down"
+    type: "service check"
+    query: '"http.can_connect".over("service:co-ownership-backend").by("*").last(2).count_by_status()'
+    message: |
+      {{#is_alert}}
+      CRITICAL: Backend service is DOWN
+      
+      Service: {{service.name}}
+      Host: {{host.name}}
+      
+      Check service status immediately!
+      
+      @pagerduty-critical @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Backend service is UP
+      @pagerduty-critical @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:backend"
+    priority: 1
+    
+  - name: "Database Connection Pool Exhausted"
+    type: "metric alert"
+    query: "avg(last_5m):avg:database.connections.active{service:co-ownership-backend} / avg:database.connections.max{service:co-ownership-backend} * 100 > 90"
+    message: |
+      {{#is_alert}}
+      CRITICAL: Database connection pool is {{value}}% utilized
+      
+      This may cause request failures. Consider scaling the connection pool.
+      
+      @pagerduty-critical @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Database connection pool utilization is back to normal
+      @pagerduty-critical @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:backend"
+    priority: 1
+    
+  - name: "Payment Processing Failure Spike"
+    type: "metric alert"
+    query: "sum(last_15m):sum:payment.failed{service:co-ownership-backend}.as_count() > 10"
+    message: |
+      {{#is_alert}}
+      CRITICAL: High payment failure rate detected
+      
+      Failed payments: {{value}} in last 15 minutes
+      
+      Check:
+      - Oracle connectivity
+      - Blockchain RPC endpoints
+      - Payment service logs
+      
+      @pagerduty-critical @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Payment failure rate is back to normal
+      @pagerduty-critical @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:blockchain"
+    priority: 1
+    
+  - name: "Solana Program Transaction Failures"
+    type: "metric alert"
+    query: "sum(last_10m):sum:solana.transaction.failed{service:co-ownership-backend}.as_count() > 20"
+    message: |
+      {{#is_alert}}
+      CRITICAL: High Solana transaction failure rate
+      
+      Failed transactions: {{value}} in last 10 minutes
+      
+      Check:
+      - Solana RPC endpoint health
+      - Program logs on Solana Explorer
+      - Compute unit limits
+      
+      @pagerduty-critical @slack-alerts
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Solana transaction failure rate is back to normal
+      @pagerduty-critical @slack-alerts
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:blockchain"
+    priority: 1
+    
+  - name: "Memory Usage Critical"
+    type: "metric alert"
+    query: "avg(last_5m):avg:system.mem.used{service:co-ownership-backend} / avg:system.mem.total{service:co-ownership-backend} * 100 > 90"
+    message: |
+      {{#is_alert}}
+      CRITICAL: Memory usage is {{value}}% on {{host.name}}
+      
+      Risk of OOM killer. Check for memory leaks.
+      
+      @pagerduty-critical
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Memory usage is back to normal on {{host.name}}
+      @pagerduty-critical
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:backend"
+    priority: 1
+    
+  - name: "Disk Space Critical"
+    type: "metric alert"
+    query: "avg(last_5m):avg:system.disk.used{service:co-ownership-backend} / avg:system.disk.total{service:co-ownership-backend} * 100 > 85"
+    message: |
+      {{#is_alert}}
+      CRITICAL: Disk usage is {{value}}% on {{host.name}}
+      
+      Clean up logs or expand disk space immediately.
+      
+      @pagerduty-critical
+      {{/is_alert}}
+      
+      {{#is_recovery}}
+      RESOLVED: Disk usage is back to normal on {{host.name}}
+      @pagerduty-critical
+      {{/is_recovery}}
+    tags:
+      - "service:co-ownership-backend"
+      - "severity:critical"
+      - "team:backend"
+    priority: 1

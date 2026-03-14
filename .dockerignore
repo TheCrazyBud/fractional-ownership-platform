@@ -1,0 +1,46 @@
+# Frontend
+frontend/node_modules
+frontend/.next
+frontend/.git
+
+# Target directories
+target
+**/target
+
+# Git
+.git
+.github
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+test-wallets
+*.ps1
+*.sh
+
+# Logs
+*.log
+nginx-logs
+
+# IDE
+.vscode
+.kiro
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Backup
+backup
+
+# Load tests
+load-tests/node_modules
+
+# Monitoring
+monitoring
+
+# Programs (Solana)
+programs/*/target

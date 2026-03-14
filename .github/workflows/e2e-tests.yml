@@ -1,0 +1,194 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - '.github/workflows/e2e-tests.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+  workflow_dispatch:
+  schedule:
+    # Run nightly at 2 AM UTC
+    - cron: '0 2 * * *'
+
+env:
+  NODE_VERSION: '18'
+  PLAYWRIGHT_VERSION: '1.40.0'
+
+jobs:
+  e2e-tests:
+    name: E2E Tests - ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+        shard: [1, 2, 3, 4]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      
+      - name: Install Playwright browsers
+        working-directory: frontend
+        run: npx playwright install --with-deps ${{ matrix.project }}
+      
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+          NEXT_PUBLIC_SOLANA_NETWORK: devnet
+      
+      - name: Run E2E tests
+        working-directory: frontend
+        run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/4
+        env:
+          CI: true
+          BASE_URL: http://localhost:3000
+      
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results-${{ matrix.project }}-${{ matrix.shard }}
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 30
+      
+      - name: Upload test videos
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-videos-${{ matrix.project }}-${{ matrix.shard }}
+          path: frontend/test-results/**/*.webm
+          retention-days: 7
+      
+      - name: Upload test traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-${{ matrix.project }}-${{ matrix.shard }}
+          path: frontend/test-results/**/*.zip
+          retention-days: 7
+
+  merge-reports:
+    name: Merge Test Reports
+    needs: e2e-tests
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-results
+          pattern: playwright-results-*
+      
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      
+      - name: Merge reports
+        working-directory: frontend
+        run: |
+          npx playwright merge-reports --reporter html ../all-results/playwright-results-*
+      
+      - name: Upload merged report
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-merged
+          path: frontend/playwright-report/
+          retention-days: 30
+      
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        if: always()
+        with:
+          files: |
+            all-results/**/junit.xml
+          check_name: E2E Test Results
+          comment_mode: always
+
+  test-summary:
+    name: Test Summary
+    needs: [e2e-tests, merge-reports]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Download merged report
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-report-merged
+          path: playwright-report
+      
+      - name: Generate summary
+        run: |
+          echo "## E2E Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Test Execution" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status**: ${{ needs.e2e-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Browsers**: chromium, firefox, webkit" >> $GITHUB_STEP_SUMMARY
+          echo "- **Shards**: 4 per browser" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Artifacts" >> $GITHUB_STEP_SUMMARY
+          echo "- Test reports available in workflow artifacts" >> $GITHUB_STEP_SUMMARY
+          echo "- Videos and traces available for failed tests" >> $GITHUB_STEP_SUMMARY
+      
+      - name: Comment PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const comment = `## 🎭 E2E Test Results
+            
+            **Status**: ${{ needs.e2e-tests.result }}
+            
+            ### Test Execution
+            - ✅ Browsers: chromium, firefox, webkit
+            - ✅ Shards: 4 per browser (12 total jobs)
+            - ✅ Parallel execution enabled
+            
+            ### Artifacts
+            - 📊 [Test Reports](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            - 🎥 Videos available for failed tests
+            - 🔍 Traces available for debugging
+            
+            View the full report in the workflow artifacts.`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

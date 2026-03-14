@@ -1,0 +1,50 @@
+# Development Environment Configuration
+# Copy this file to terraform.tfvars and fill in your values
+
+project_name = "co-ownership-marketplace"
+environment  = "dev"
+
+# Database Configuration
+# Generate a strong password (16+ characters, mix of upper/lower/numbers/special)
+db_master_password = "REPLACE_WITH_STRONG_PASSWORD"
+
+# Redis Configuration
+# Generate a strong token (16+ characters)
+redis_auth_token = "REPLACE_WITH_STRONG_TOKEN"
+
+# Application Secrets
+# Generate a strong JWT secret (32+ characters)
+jwt_secret = "REPLACE_WITH_JWT_SECRET"
+
+# Monitoring
+# Get from https://app.datadoghq.com/organization-settings/api-keys
+# Or use placeholder initially
+datadog_api_key = "placeholder_get_from_datadog_later"
+
+# Container Image
+# Replace 123456789012 with your AWS account ID
+container_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/co-ownership-marketplace:latest"
+
+# Alerts
+# Your email for CloudWatch alarms
+alert_email = "your-email@example.com"
+
+# Resource Sizing (smaller for dev to save costs)
+db_instance_class    = "db.t3.small"      # ~$50/month
+redis_node_type      = "cache.t3.micro"   # ~$15/month
+ecs_cpu              = 512                # 0.5 vCPU
+ecs_memory           = 1024               # 1 GB
+ecs_desired_count    = 1                  # Single task
+ecs_min_capacity     = 1
+ecs_max_capacity     = 3
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Tags
+tags = {
+  Environment = "dev"
+  Project     = "co-ownership-marketplace"
+  ManagedBy   = "terraform"
+  CostCenter  = "development"
+}

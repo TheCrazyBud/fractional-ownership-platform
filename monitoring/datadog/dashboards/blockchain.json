@@ -1,0 +1,291 @@
+{
+  "title": "Co-Ownership Platform - Blockchain Monitoring",
+  "description": "Monitoring for Solana programs, multi-chain payments, and blockchain interactions",
+  "widgets": [
+    {
+      "id": 1,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:solana.transaction.success{service:co-ownership-backend} by {program}.as_count()",
+            "display_type": "bars",
+            "style": {
+              "palette": "green"
+            }
+          }
+        ],
+        "title": "Solana Transactions (Success)"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 3
+      }
+    },
+    {
+      "id": 2,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:solana.transaction.failed{service:co-ownership-backend} by {program}.as_count()",
+            "display_type": "bars",
+            "style": {
+              "palette": "warm"
+            }
+          }
+        ],
+        "title": "Solana Transactions (Failed)"
+      },
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "width": 6,
+        "height": 3
+      }
+    },
+    {
+      "id": 3,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:solana.program.compute_units{service:co-ownership-backend} by {program}",
+            "display_type": "line"
+          }
+        ],
+        "title": "Solana Program Compute Units"
+      },
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      }
+    },
+    {
+      "id": 4,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:solana.program.execution_time{service:co-ownership-backend} by {program}",
+            "display_type": "line"
+          }
+        ],
+        "title": "Solana Program Execution Time",
+        "yaxis": {
+          "label": "milliseconds"
+        }
+      },
+      "layout": {
+        "x": 6,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      }
+    },
+    {
+      "id": 5,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:payment.detected{service:co-ownership-backend} by {chain}.as_count()",
+            "display_type": "bars"
+          }
+        ],
+        "title": "Payments Detected by Chain"
+      },
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "width": 4,
+        "height": 3
+      }
+    },
+    {
+      "id": 6,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:payment.finalized{service:co-ownership-backend} by {chain}.as_count()",
+            "display_type": "bars"
+          }
+        ],
+        "title": "Payments Finalized by Chain"
+      },
+      "layout": {
+        "x": 4,
+        "y": 6,
+        "width": 4,
+        "height": 3
+      }
+    },
+    {
+      "id": 7,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:payment.confirmation_time{service:co-ownership-backend} by {chain}",
+            "display_type": "line"
+          }
+        ],
+        "title": "Payment Confirmation Time by Chain",
+        "yaxis": {
+          "label": "seconds"
+        }
+      },
+      "layout": {
+        "x": 8,
+        "y": 6,
+        "width": 4,
+        "height": 3
+      }
+    },
+    {
+      "id": 8,
+      "definition": {
+        "type": "query_value",
+        "requests": [
+          {
+            "q": "sum:token.minted{service:co-ownership-backend}.as_count()",
+            "aggregator": "sum"
+          }
+        ],
+        "title": "Tokens Minted (24h)",
+        "precision": 0
+      },
+      "layout": {
+        "x": 0,
+        "y": 9,
+        "width": 3,
+        "height": 2
+      }
+    },
+    {
+      "id": 9,
+      "definition": {
+        "type": "query_value",
+        "requests": [
+          {
+            "q": "sum:token.transferred{service:co-ownership-backend}.as_count()",
+            "aggregator": "sum"
+          }
+        ],
+        "title": "Tokens Transferred (24h)",
+        "precision": 0
+      },
+      "layout": {
+        "x": 3,
+        "y": 9,
+        "width": 3,
+        "height": 2
+      }
+    },
+    {
+      "id": 10,
+      "definition": {
+        "type": "query_value",
+        "requests": [
+          {
+            "q": "sum:governance.proposal_created{service:co-ownership-backend}.as_count()",
+            "aggregator": "sum"
+          }
+        ],
+        "title": "Proposals Created (24h)",
+        "precision": 0
+      },
+      "layout": {
+        "x": 6,
+        "y": 9,
+        "width": 3,
+        "height": 2
+      }
+    },
+    {
+      "id": 11,
+      "definition": {
+        "type": "query_value",
+        "requests": [
+          {
+            "q": "sum:governance.vote_cast{service:co-ownership-backend}.as_count()",
+            "aggregator": "sum"
+          }
+        ],
+        "title": "Votes Cast (24h)",
+        "precision": 0
+      },
+      "layout": {
+        "x": 9,
+        "y": 9,
+        "width": 3,
+        "height": 2
+      }
+    },
+    {
+      "id": 12,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "avg:oracle.price_divergence{service:co-ownership-backend} by {asset}",
+            "display_type": "line"
+          }
+        ],
+        "title": "Oracle Price Divergence",
+        "yaxis": {
+          "label": "percentage"
+        },
+        "markers": [
+          {
+            "value": "y = 5",
+            "display_type": "error dashed"
+          }
+        ]
+      },
+      "layout": {
+        "x": 0,
+        "y": 11,
+        "width": 6,
+        "height": 3
+      }
+    },
+    {
+      "id": 13,
+      "definition": {
+        "type": "timeseries",
+        "requests": [
+          {
+            "q": "sum:oracle.query_failed{service:co-ownership-backend} by {oracle}.as_count()",
+            "display_type": "bars",
+            "style": {
+              "palette": "warm"
+            }
+          }
+        ],
+        "title": "Oracle Query Failures"
+      },
+      "layout": {
+        "x": 6,
+        "y": 11,
+        "width": 6,
+        "height": 3
+      }
+    }
+  ],
+  "template_variables": [
+    {
+      "name": "env",
+      "default": "production",
+      "prefix": "env"
+    }
+  ],
+  "layout_type": "ordered",
+  "is_read_only": false,
+  "notify_list": []
+}

@@ -1,0 +1,25 @@
+# Production Environment Variables Example
+# Copy this file to terraform.tfvars and fill in the values
+
+project_name = "co-ownership-marketplace"
+
+# Database Configuration
+db_master_password = "CHANGE_ME_STRONG_PASSWORD"
+
+# Redis Configuration
+redis_auth_token = "CHANGE_ME_STRONG_TOKEN"
+
+# Application Secrets
+jwt_secret = "CHANGE_ME_JWT_SECRET"
+
+# Monitoring
+datadog_api_key = "YOUR_DATADOG_API_KEY"
+
+# Container Image
+container_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/co-ownership-marketplace:latest"
+
+# SSL Certificate
+acm_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/xxxxx"
+
+# Alerts
+alert_email = "alerts@example.com"

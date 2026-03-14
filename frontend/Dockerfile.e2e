@@ -1,0 +1,30 @@
+# Dockerfile for E2E Testing
+# Provides a consistent environment for running Playwright tests
+
+FROM mcr.microsoft.com/playwright:v1.40.0-jammy
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy application code
+COPY . .
+
+# Build the application
+RUN npm run build
+
+# Set environment variables
+ENV CI=true
+ENV BASE_URL=http://localhost:3000
+ENV NODE_ENV=production
+
+# Expose port for the application
+EXPOSE 3000
+
+# Default command runs tests
+CMD ["npm", "run", "test:e2e:ci"]

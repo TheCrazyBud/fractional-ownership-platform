@@ -1,0 +1,70 @@
+[package]
+name = "backend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "backend"
+path = "src/main.rs"
+
+[lib]
+name = "backend"
+path = "src/lib.rs"
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures-util = { workspace = true }
+actix-web = { workspace = true }
+actix-cors = { workspace = true }
+actix-governor = { workspace = true }
+actix-multipart = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+lapin = { workspace = true }
+sha2 = { workspace = true }
+sha3 = { workspace = true }
+hmac = { workspace = true }
+aes-gcm = { workspace = true }
+rand = { workspace = true }
+ed25519-dalek = { workspace = true }
+bs58 = { workspace = true }
+secp256k1 = { workspace = true }
+ripemd = { workspace = true }
+# Blockchain clients
+solana-client = { workspace = true }
+solana-sdk = { workspace = true }
+spl-associated-token-account = { workspace = true }
+spl-token = "4.0"
+pyth-sdk-solana = { workspace = true }
+reqwest = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+jsonwebtoken = { workspace = true }
+uuid = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+chrono = { workspace = true }
+config = { workspace = true }
+dotenv = { workspace = true }
+sentry = { workspace = true }
+validator = { workspace = true }
+lazy_static = { workspace = true }
+regex = "1.10"
+hex = "0.4"
+ipfs-api-backend-hyper = { workspace = true }
+maxminddb = { workspace = true }
+csv = "1.3"
+# Blockchain clients will be added in later tasks
+bitcoincore-rpc = { workspace = true }
+web3 = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+tempfile = { workspace = true }

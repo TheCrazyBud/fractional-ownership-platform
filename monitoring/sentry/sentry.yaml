@@ -1,0 +1,181 @@
+# Sentry Configuration for Error Tracking
+
+# Project Configuration
+project:
+  name: "co-ownership-marketplace"
+  platform: "rust"
+  
+# Environment Configuration
+environments:
+  - name: "production"
+    dsn: "${SENTRY_DSN_PRODUCTION}"
+  - name: "staging"
+    dsn: "${SENTRY_DSN_STAGING}"
+  - name: "development"
+    dsn: "${SENTRY_DSN_DEVELOPMENT}"
+
+# Error Sampling
+sampling:
+  # Sample 100% of errors in production
+  error_sample_rate: 1.0
+  
+  # Sample 10% of transactions for performance monitoring
+  traces_sample_rate: 0.1
+  
+  # Sample 100% of errors for specific operations
+  traces_sampler:
+    - operation: "payment.process"
+      sample_rate: 1.0
+    - operation: "token.transfer"
+      sample_rate: 1.0
+    - operation: "governance.vote"
+      sample_rate: 1.0
+
+# Release Tracking
+release:
+  # Automatically create releases from git commits
+  auto_create: true
+  
+  # Associate commits with releases
+  commit_tracking: true
+  
+  # Deploy notifications
+  deploy_notifications: true
+
+# Performance Monitoring
+performance:
+  enabled: true
+  
+  # Transaction naming
+  transaction_naming:
+    - pattern: "GET /api/assets/:id"
+      name: "GET /api/assets/{id}"
+    - pattern: "POST /api/payments"
+      name: "POST /api/payments"
+    - pattern: "POST /api/proposals/:id/vote"
+      name: "POST /api/proposals/{id}/vote"
+  
+  # Slow transaction threshold (ms)
+  slow_transaction_threshold: 1000
+
+# Alert Rules
+alerts:
+  - name: "High Error Rate"
+    conditions:
+      - type: "event_frequency"
+        value: 50
+        interval: "5m"
+    actions:
+      - type: "slack"
+        workspace: "co-ownership-team"
+        channel: "#alerts"
+      - type: "email"
+        targets: ["backend-team@example.com"]
+        
+  - name: "New Error Type"
+    conditions:
+      - type: "first_seen_event"
+    actions:
+      - type: "slack"
+        workspace: "co-ownership-team"
+        channel: "#errors"
+        
+  - name: "Regression Detected"
+    conditions:
+      - type: "regression"
+        threshold: 50
+    actions:
+      - type: "slack"
+        workspace: "co-ownership-team"
+        channel: "#alerts"
+      - type: "email"
+        targets: ["backend-team@example.com"]
+
+# Issue Grouping
+grouping:
+  # Group similar errors together
+  fingerprint:
+    - "{{ default }}"
+    - "{{ transaction }}"
+  
+  # Stack trace grouping
+  stack_trace_rules:
+    - type: "path"
+      pattern: "*/node_modules/*"
+      action: "ignore"
+    - type: "path"
+      pattern: "*/target/release/*"
+      action: "group"
+
+# Data Scrubbing
+data_scrubbing:
+  # Remove sensitive data from error reports
+  scrub_data: true
+  
+  # Fields to scrub
+  sensitive_fields:
+    - "password"
+    - "api_key"
+    - "secret"
+    - "token"
+    - "authorization"
+    - "private_key"
+    - "wallet_seed"
+  
+  # IP address anonymization
+  scrub_ip_addresses: true
+
+# Integrations
+integrations:
+  github:
+    enabled: true
+    organization: "co-ownership-marketplace"
+    repository: "platform"
+    
+  slack:
+    enabled: true
+    workspace: "co-ownership-team"
+    
+  jira:
+    enabled: false
+
+# Custom Tags
+tags:
+  service: "co-ownership-backend"
+  team: "backend"
+  
+# Context
+context:
+  # Additional context to include with errors
+  extra:
+    - "user_id"
+    - "asset_id"
+    - "transaction_hash"
+    - "payment_chain"
+    - "request_id"
+
+# Filters
+filters:
+  # Ignore specific errors
+  ignore_errors:
+    - "ConnectionRefused"
+    - "Timeout"
+    - "RateLimitExceeded"
+  
+  # Ignore errors from specific paths
+  ignore_transactions:
+    - "/health"
+    - "/metrics"
+    - "/favicon.ico"
+
+# Before Send Hook
+before_send:
+  # Custom logic to modify events before sending
+  enabled: true
+  
+  # Add custom fingerprinting
+  fingerprint_rules:
+    - error_type: "DatabaseError"
+      fingerprint: ["database", "{{ transaction }}"]
+    - error_type: "BlockchainError"
+      fingerprint: ["blockchain", "{{ chain }}", "{{ operation }}"]

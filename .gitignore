@@ -1,0 +1,76 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# Solana/Anchor
+.anchor/
+test-ledger/
+.DS_Store
+node_modules/
+dist/
+build/
+*.so
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+docker-compose.override.yml
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Coverage
+coverage/
+*.profraw
+*.profdata
+
+# Build artifacts
+*.wasm
+*.so
+*.dylib
+*.dll
+
+# Keys (NEVER commit private keys)
+*.key
+*.pem
+id.json
+keypair.json
