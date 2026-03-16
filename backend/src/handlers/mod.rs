@@ -13,3 +13,4 @@ pub mod risk_management;
 pub mod withdrawal;
 pub mod damage;
 pub mod payment;
+pub mod waitlist;

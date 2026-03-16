@@ -25,6 +25,7 @@ pub mod sar;
 pub mod disclosure;
 pub mod tax;
 pub mod blue_sky;
+pub mod waitlist;
 
 // Re-export repositories
 pub use user::UserRepository;
@@ -47,6 +48,7 @@ pub use damage::DamageRepository;
 pub use securities_exemption::SecuritiesExemptionRepository;
 pub use tax::TaxRepository;
 pub use blue_sky::BlueSkyRepository;
+pub use waitlist::WaitlistRepository;
 
 use sqlx::PgPool;
 
@@ -87,6 +89,7 @@ impl Database {
             risk_profiles: RiskProfileRepository::new(self.pool.clone()),
             damage: DamageRepository::new(self.pool.clone()),
             securities_exemption: SecuritiesExemptionRepository::new(self.pool.clone()),
+            waitlist: WaitlistRepository::new(self.pool.clone()),
         }
     }
 }
@@ -110,4 +113,5 @@ pub struct Repositories {
     pub risk_profiles: RiskProfileRepository,
     pub damage: DamageRepository,
     pub securities_exemption: SecuritiesExemptionRepository,
+    pub waitlist: WaitlistRepository,
 }

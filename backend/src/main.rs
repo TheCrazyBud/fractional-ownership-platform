@@ -29,6 +29,7 @@ use repositories::spv::SpvRepository;
 use repositories::accredited_investor::AccreditedInvestorRepository;
 use repositories::investment_limits::InvestmentLimitsRepository;
 use repositories::securities_exemption::SecuritiesExemptionRepository;
+use repositories::waitlist::WaitlistRepository;
 use services::user::UserService;
 use services::auth::AuthService;
 use services::compliance::ComplianceService;
@@ -52,6 +53,7 @@ use services::market::MarketService;
 use services::spv::SpvService;
 use services::accredited_investor::AccreditedInvestorService;
 use services::investment_limits::InvestmentLimitsService;
+use services::waitlist::WaitlistService;
 use jobs::VoteTallyingJob;
 use std::sync::Arc;
 
@@ -120,6 +122,7 @@ async fn main() -> std::io::Result<()> {
     let payment_repo = repositories::payment::PaymentRepository::new(db_pool.clone());
     let investment_limits_repo = repositories::investment_limits::InvestmentLimitsRepository::new(db_pool.clone());
     let securities_exemption_repo = repositories::securities_exemption::SecuritiesExemptionRepository::new(db_pool.clone());
+    let waitlist_repo = WaitlistRepository::new(db_pool.clone());
 
     // Initialize encryption and IPFS services
     let encryption_service = EncryptionService::new();
@@ -293,6 +296,9 @@ async fn main() -> std::io::Result<()> {
         securities_exemption_repo,
     ));
 
+    // Initialize waitlist service
+    let waitlist_service = web::Data::new(WaitlistService::new(waitlist_repo));
+
     // Start vote tallying background job
     // Check for proposals needing tallying every 5 minutes (300 seconds)
     let vote_tallying_job = VoteTallyingJob::new(
@@ -334,6 +340,7 @@ async fn main() -> std::io::Result<()> {
             .app_data(accredited_investor_service.clone())
             .app_data(investment_limits_service.clone())
             .app_data(payment_service.clone())
+            .app_data(waitlist_service.clone())
             .route("/health", web::get().to(health_check))
             .configure(handlers::user::configure)
             .configure(handlers::auth::configure)
@@ -349,6 +356,7 @@ async fn main() -> std::io::Result<()> {
             .configure(handlers::spv::configure)
             .configure(handlers::accredited_investor::configure)
             .configure(handlers::payment::configure)
+            .configure(handlers::waitlist::configure)
     })
     .bind(&bind_address)?
     .run()

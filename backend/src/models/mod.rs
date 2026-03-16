@@ -27,6 +27,7 @@ pub mod sar;
 pub mod disclosure;
 pub mod tax;
 pub mod blue_sky;
+pub mod waitlist;
 
 // Re-export commonly used types
 pub use user::{User, WalletAddress, KycStatus};
@@ -51,3 +52,4 @@ pub use damage::{DamageReport, DamageType, DamageSeverity, DamageStatus, DamageI
 pub use boi::{BeneficialOwner, BOIReport, BOIReportType, BOIReportStatus, CreateBeneficialOwnerRequest, CreateBOIReportRequest, BOIReportData, BeneficialOwnerInfo, Address, IdentificationDocument, OwnershipChange};
 pub use sar::{SuspiciousActivity, SARFiling, ActivityType, SuspiciousActivityStatus, SARFilingStatus, ReviewAction, Transaction, SARFormData, SubjectInformation, SuspiciousActivityInformation, CreateSuspiciousActivityRequest, ReviewSuspiciousActivityRequest};
 pub use disclosure::{DisclosureDocument, MaterialEvent, DocumentType, DisclosureStatus, MaterialEventType, FormCData, OfferingCircularData, PeriodicReportData, MaterialEventDisclosureData, CreateDisclosureRequest, RecordMaterialEventRequest, DisclosureResponse};
+pub use waitlist::{WaitlistEntry, InvestorType, WaitlistStatus, UTMParameters, CreateWaitlistRequest, WaitlistResponse, WaitlistAnalytics};

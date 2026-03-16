@@ -38,6 +38,7 @@ pub mod tax_reporting;
 pub mod disclosure;
 pub mod disclosure_templates;
 pub mod blue_sky_compliance;
+pub mod waitlist;
 
 #[cfg(test)]
 mod oracle_test;
